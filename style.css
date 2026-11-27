@@ -80,3 +80,6 @@ svg{display:block}
 .clue{display:grid;place-items:center;background:#fff;border-radius:6vmin;border:.7vmin dashed #bcd9d2;width:40vmin;height:30vmin}
 .clue svg{width:34vmin;height:26vmin}
 
+
+.card.w.long{width:80vmin;max-width:94vw;height:12vmin}.card.w.long .g{font-size:6vmin;line-height:1.2;padding-top:0}
+.card.w.xl{width:94vmin;max-width:96vw;height:12vmin}.card.w.xl .g{font-size:4.8vmin;line-height:1.2;padding-top:0}

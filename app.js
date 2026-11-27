@@ -89,6 +89,7 @@ function ITEM(id) {
   if (t === 'L') return { id, t, key: 'l_' + a, glyph: LET[a].g, color: LET[a].c, letter: a };
   if (t === 'S') return { id, t, key: `s_${a}_${b}`, glyph: LET[a].g.replace('ا', 'ا') + M[b], color: LET[a].c, letter: a, h: b };
   const w = WORDS[a];
+  if (w.p[0][0] === '@') return { id, t: 'W', key: 'w_' + a, glyph: w.t, color: '#33415c', word: a, parts: [{ key: 'w_' + a, glyph: w.t }] };
   return { id, t: 'W', key: 'w_' + a, glyph: w.t || w.p.map(partOf).map(x => x.glyph).join(''), color: '#33415c', word: a, parts: w.p.map(partOf) };
 }
 
@@ -203,7 +204,8 @@ function bindBar() {
   const m = $('#b-mute'); if (m) m.onclick = () => { state.prefs.mute = !state.prefs.mute; save(); applyMusic(); m.innerHTML = state.prefs.mute ? IC.mute : IC.note; };
   const s = $('#b-spk'); if (s) s.onclick = () => { if (curStep && curStep.replay) say(curStep.replay); };
 }
-function show(html) { screenTok++; stopVoice(); app.innerHTML = html; }
+function fitLong() { app.querySelectorAll('.card.w .g').forEach(g => { const n = g.textContent.replace(/[\u064B-\u065F\u0670\s]/g, '').length; if (n > 12 || /\s/.test(g.textContent.trim())) g.parentElement.classList.add(n > 22 ? 'xl' : 'long'); }); }
+function show(html) { screenTok++; stopVoice(); app.innerHTML = html; fitLong(); }
 
 /* ====================== الشاشة الرئيسية ====================== */
 function isUnlocked(id) { return id === 1 || !!state.done[id - 1]; }
