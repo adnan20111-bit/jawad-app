@@ -8,7 +8,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const DAY = 864e5;
 
 /* ====================== المحتوى (من كتاب Elif-Bâ) ====================== */
-const M = { a: 'َ', i: 'ِ', u: 'ُ' };
+const M = { a: 'َ', i: 'ِ', u: 'ُ', aa: 'َا', ii: 'ِي', uu: 'ُو' };
 const LET = {
   alif: { g: 'ا', n: 'الألف', c: '#e0613f', forms: ['ا', 'ـا', 'ـا'] },
   ba:   { g: 'ب', n: 'الباء', c: '#2a9d8f', forms: ['بـ', 'ـبـ', 'ـب'] },
