@@ -105,3 +105,52 @@ svg{display:block}
 .chest.no{animation:shake .4s ease}
 .chest.hint{animation:pulse .8s ease 3;border-color:var(--orange)}
 @media (orientation:portrait){.chests{grid-template-columns:repeat(3,1fr)}}
+/* ---- الرحلة ---- */
+.journey{display:flex;flex-direction:column;align-items:center}
+.smart{margin:2vmin auto 1vmin;background:#f4a259}
+.trail{position:relative;width:100%;padding:2vmin 0 6vmin}
+.trail::before{content:'';position:absolute;top:4vmin;bottom:8vmin;left:50%;border-left:1.4vmin dashed #cfe3dd;transform:translateX(-50%)}
+.stn{position:relative;display:flex;align-items:center;justify-content:center;gap:3vmin;margin:3vmin 0}
+.stn.l{transform:translateX(-14vmin)}
+.stn.r{transform:translateX(14vmin);flex-direction:row-reverse}
+.station{position:relative;width:22vmin;height:22vmin;border-radius:50%;background:#fff;border:1vmin solid var(--c);box-shadow:0 1.2vmin 0 rgba(0,0,0,.12);display:grid;place-items:center;flex:none;transition:transform .15s}
+.station:active{transform:scale(.94)}
+.station .em{font-size:11vmin;line-height:1}
+.station .ring{position:absolute;inset:-2.4vmin;width:calc(100% + 4.8vmin);height:calc(100% + 4.8vmin)}
+.station.lock{background:#eef3f1;border-color:#cfd8d5;filter:grayscale(1);opacity:.7}
+.station.done{background:#fff8e1}
+.station.cur{animation:pulse 1.6s ease infinite}
+.stn .lbl{font-size:5.4vmin;font-weight:700;display:flex;flex-direction:column;align-items:center;line-height:1.3;min-width:24vmin}
+.stn .lbl small{direction:ltr;font-size:3.6vmin;color:#6b7c78}
+.pet-here{position:absolute;top:-6vmin;inset-inline-end:auto}
+.pet-here{top:-7vmin;left:50%}
+.pet-here .cat{width:12vmin;height:12vmin;animation:hop 1.4s ease infinite}
+.lc .pg{width:100%;height:20vmin;object-fit:cover;object-position:top;border-radius:2.5vmin;border:.4vmin solid #e4f1ed}
+.lc.next{border-color:#f4a259;box-shadow:0 0 0 1vmin rgba(244,162,89,.25)}
+.back{margin:1vmin 0}
+.bookbtn{position:absolute;top:1vmin;inset-inline-start:2vmin;display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:2.5vmin;border:.5vmin solid #e4f1ed;padding:1vmin;gap:.5vmin;box-shadow:0 .8vmin 0 #d9e8e4;z-index:2}
+.bookbtn img{width:11vmin;height:14vmin;object-fit:cover;object-position:top;border-radius:1.2vmin}
+.bookbtn span{font-size:3.2vmin;font-weight:700;color:#4281a4}
+.stage{position:relative}
+.book-ov{position:fixed;inset:0;background:rgba(20,40,40,.82);z-index:50;display:flex;align-items:center;justify-content:center}
+.book-in{display:flex;gap:3vmin;overflow:auto;max-width:96vw;max-height:92vh;padding:2vmin}
+.book-in figure{margin:0;flex:none;text-align:center;color:#fff;font-weight:700}
+.book-in img{height:80vh;max-width:90vw;object-fit:contain;background:#fff;border-radius:2vmin}
+.book-x{position:fixed;top:3vmin;right:3vmin;font-size:6vmin;font-weight:700}
+/* ---- المكافآت ---- */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.confetti i{position:absolute;top:-4vmin;width:2.2vmin;height:3.4vmin;border-radius:.5vmin;animation:fall 2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.reward{display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:4vmin;padding:2vmin 4vmin;border:.6vmin solid #ffd166;animation:pop .6s ease}
+.reward b{font-size:5vmin}.big-stk{font-size:14vmin;line-height:1.1}.gift-svg{width:18vmin;height:18vmin}
+.treasures{text-align:center}.pet-big{display:flex;justify-content:center}
+.stks,.gifts{display:flex;flex-wrap:wrap;gap:2.5vmin;justify-content:center}
+.stk{width:17vmin;height:17vmin;border-radius:50%;background:#eef3f1;display:grid;place-items:center;font-size:9vmin;color:#b9c9c4;font-weight:700;border:.6vmin dashed #cfe3dd}
+.stk.on{background:#fff8e1;border:.6vmin solid #ffd166}
+.gift{width:21vmin;background:#fff;border-radius:3vmin;border:.5vmin solid #e4f1ed;padding:1vmin;display:flex;flex-direction:column;align-items:center;opacity:.55}
+.gift.on{opacity:1;border-color:#ffd166}.gift svg{width:15vmin;height:15vmin}.gift span{font-size:3.8vmin;font-weight:700}
+/* ---- التنزيل ---- */
+.dlwrap{flex:none;position:relative;width:80vmin;height:7vmin;background:#e4f1ed;border-radius:4vmin;overflow:hidden}
+#dlbar{height:100%;width:0;background:linear-gradient(90deg,#2a9d8f,#7cb518);transition:width .3s}
+#dlpct{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:4.4vmin}
+#offl{cursor:pointer}

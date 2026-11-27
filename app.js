@@ -78,11 +78,13 @@ for (const [u, d] of Object.entries(CX.UNITS || {})) { UNIT_LETTERS[u] = d.lette
 const UNIT_IDS = [...new Set(LESSONS.map(l => l.unit))];
 /* ====================== عناصر التعلّم ====================== */
 function partOf([l, h, m, l2]) {
-  if (m === 'z') return { key: `z_${l}_${h}_${l2}`, glyph: LET[l].g + M[h] + LET[l2].g + '\u0652' };
-  if (m === 'tn') { const mk = { a: '\u064b', i: '\u064d', u: '\u064c' }[h]; return { key: `t_${l}_${h}`, glyph: LET[l].g + mk + (h === 'a' && l !== 'alif' ? 'ا' : '') }; }
-  if (m === 'sh' && l2 === 'tn') return { key: `d_${l}_${h}`, glyph: LET[l].g + '\u0651' + M[h] };
-  if (m === 'sh') return { key: `d_${l}_${h}`, glyph: LET[l].g + '\u0651' + M[h] };
-  return { key: `s_${l}_${h}`, glyph: LET[l].g + M[h] };
+  const G = l === 'tam' ? 'ة' : LET[l].g, TN = { a: 'ً', i: 'ٍ', u: 'ٌ' };
+  const alifA = (h === 'a' && l !== 'alif' && l !== 'tam') ? 'ا' : '';
+  if (m === 'z') return { key: `z_${l}_${h}_${l2}`, glyph: G + M[h] + LET[l2].g + 'ْ' };
+  if (m === 'tn') return { key: `t_${l}_${h}`, glyph: G + TN[h] + alifA };
+  if (m === 'sh' && l2 === 'tn') return { key: `dt_${l}_${h}`, glyph: G + 'ّ' + TN[h] + alifA };
+  if (m === 'sh') return { key: `d_${l}_${h}`, glyph: G + 'ّ' + M[h] };
+  return { key: `s_${l}_${h}`, glyph: G + M[h] };
 }
 function ITEM(id) {
   const [t, a, b] = id.split(':');
@@ -158,7 +160,9 @@ function reviewPick(kind, n, exclude = [], within) {
   const rows = Object.entries(state.srs).filter(([id, v]) => id[0] === kind && v.seen > 0 && !exclude.includes(id) && (!within || within.includes(id)))
     .map(([id, v]) => { const due = v.last + INTERVAL[v.box] * DAY; return { id, sc: (now >= due ? 2 : 0) + v.wrong * 1.5 + Math.max(0, (now - due) / DAY) * 0.3 + Math.random() * 0.6 - v.box * 0.2 }; })
     .sort((a, b) => b.sc - a.sc);
-  return rows.slice(0, n).map(r => r.id);
+  // العناصر المتقنة (صندوق عالٍ بلا أخطاء ولم يحن موعدها) تُؤخَّر لصالح الضعيفة
+  const weak = rows.filter(r => { const v = state.srs[r.id]; return !(v.box >= 4 && v.wrong === 0 && now < v.last + INTERVAL[v.box] * DAY); });
+  return (weak.length >= n ? weak : rows).slice(0, n).map(r => r.id);
 }
 
 /* ====================== أيقونات ====================== */
@@ -174,7 +178,7 @@ const IC = {
   star: c => `<svg viewBox="0 0 24 24" fill="${c}"><path d="m12 2 3 6.500 7 .8-5.200 4.800 1.400 7L12 17.500 5.800 21l1.400-7L2 9.300l7-.8z"/></svg>`,
   lock: '<svg viewBox="0 0 24 24" width="28" height="28" fill="#999"><path d="M12 2a5 5 0 0 0-5 5v3H5v12h14V10h-2V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>',
 };
-const CAT = (mood = 'idle', cls = '') => `<svg class="cat ${mood} ${cls}" viewBox="0 0 200 200">
+const CAT = (mood = 'idle', cls = '') => `<svg class="cat ${mood} ${cls}" viewBox="0 -30 220 240">
 <polygon points="34,78 44,18 92,52" fill="#f4a259"/><polygon points="166,78 156,18 108,52" fill="#f4a259"/>
 <polygon points="48,66 52,34 76,52" fill="#f7c6a0"/><polygon points="152,66 148,34 124,52" fill="#f7c6a0"/>
 <ellipse cx="100" cy="112" rx="76" ry="70" fill="#f4a259"/>
@@ -184,7 +188,7 @@ const CAT = (mood = 'idle', cls = '') => `<svg class="cat ${mood} ${cls}" viewBo
 <ellipse cx="100" cy="116" rx="8" ry="6" fill="#e76f51"/>
 <path class="mouth" d="M84 128q8 9 16 0q8 9 16 0" fill="none" stroke="#33415c" stroke-width="4" stroke-linecap="round"/>
 <path class="mouth-h" d="M82 126q18 28 36 0z" fill="#c0392b" stroke="#33415c" stroke-width="4" stroke-linejoin="round"/>
-<g stroke="#33415c" stroke-width="2.500" stroke-linecap="round"><path d="M30 112l30 4M30 128l30-4M170 112l-30 4M170 128l-30-4"/></g></svg>`;
+<g stroke="#33415c" stroke-width="2.500" stroke-linecap="round"><path d="M30 112l30 4M30 128l30-4M170 112l-30 4M170 128l-30-4"/></g>${petGear()}</svg>`;
 
 /* ====================== الواجهة العامة ====================== */
 const app = $('#app');
@@ -221,12 +225,14 @@ function screenHome() {
       ${CAT('idle', 'big')}
       <h1 class="title">جَوَاد يَتَعَلَّم</h1>
       <button class="big-btn" id="go">▶ &nbsp;اِلْعَب</button>
-      <div class="row"><button class="big-btn sec" id="lessons">الدُّرُوس</button></div>
+      <div class="row"><button class="big-btn sec" id="lessons">🗺️ &nbsp;الرِّحْلَة</button><button class="big-btn sec" id="trs">🎁 &nbsp;كُنُوزِي</button></div>
       <div class="chip ${offlineMsg.ok ? 'good' : ''}" id="offl">${offlineMsg.txt}</div>
     </div>`);
   bindBar();
   $('#go').onclick = () => { sfx('tap'); startMusic(); startLesson(resume || nid, true); };
-  $('#lessons').onclick = () => { sfx('tap'); startMusic(); screenLessons(); };
+  $('#lessons').onclick = () => { sfx('tap'); startMusic(); screenMap(); };
+  $('#trs').onclick = () => { sfx('tap'); startMusic(); screenTreasures(); };
+  $('#offl').onclick = () => { sfx('tap'); screenDownload(); };
   let t = null; const g = $('#gear');
   const down = () => { t = setTimeout(() => { t = null; screenParent(); }, 2000); }; const up = () => { if (t) clearTimeout(t); t = null; };
   g.addEventListener('pointerdown', down); g.addEventListener('pointerup', up); g.addEventListener('pointerleave', up); g.addEventListener('pointercancel', up);
@@ -249,6 +255,110 @@ function screenLessons() {
   }
   show(`${bar()}<div class="map">${h}</div>`); bindBar();
   document.querySelectorAll('.lc').forEach(b => b.onclick = () => { sfx('tap'); startLesson(+b.dataset.id, false); });
+}
+
+/* ====================== الرحلة والمكافآت ====================== */
+const UNIT_STICKER = { 1: '🐪', 2: '🌙', 3: '🦒', 4: '☀️', 5: '🐢', 6: '🐟', 7: '🌳', 8: '🦋', 9: '🚀', 10: '🌈', 11: '🎈', 12: '⭐', 13: '🕌', 14: '📖' };
+const UNIT_TOPIC = { 8: 'المَدّ', 9: 'السُّكُون', 10: 'الشَّدَّة' };
+function unitLabel(u) {
+  if (UNIT_TOPIC[u]) return UNIT_TOPIC[u];
+  const ls = UNIT_LETTERS[u] || [];
+  return ls.length ? ls.map(l => LET[l].g).join(' ') : UNIT_NAME[u];
+}
+function unitLessons(u) { return LESSONS.filter(x => x.unit === +u); }
+function unitDone(u) { return unitLessons(u).every(L => state.done[L.id]); }
+function unitOpen(u) { const f = unitLessons(u)[0]; return f && isUnlocked(f.id); }
+const GEAR = [
+  { s: 15, id: 'bow', n: 'فيونكة' }, { s: 50, id: 'scarf', n: 'وشاح' }, { s: 110, id: 'hat', n: 'قبّعة' },
+  { s: 200, id: 'glasses', n: 'نظّارة' }, { s: 320, id: 'balloon', n: 'بالون' }, { s: 480, id: 'crown', n: 'تاج' }, { s: 700, id: 'medal', n: 'ميدالية' }];
+const GEAR_SVG = {
+  bow: '<g transform="translate(100 176)"><path d="M0 0-26-14v28zM0 0 26-14v28z" fill="#e63946"/><circle r="7" fill="#b5172f"/></g>',
+  scarf: '<path d="M38 158q62 30 124 0l4 14q-66 32-132 0z" fill="#2a9d8f"/><path d="M128 168l10 30 14-4-8-30z" fill="#21867a"/>',
+  hat: '<g class="gear-hat"><path d="M100-22 72 44h56z" fill="#8338ec"/><circle cx="100" cy="-24" r="9" fill="#ffbe0b"/><circle cx="90" cy="20" r="4" fill="#fff"/><circle cx="108" cy="2" r="4" fill="#fff"/></g>',
+  glasses: '<g fill="none" stroke="#1d3557" stroke-width="5"><circle cx="70" cy="92" r="17"/><circle cx="130" cy="92" r="17"/><path d="M87 90q13-8 26 0"/></g>',
+  balloon: '<g><path d="M186 120q-6-40 4-70" stroke="#555" stroke-width="2" fill="none"/><ellipse cx="192" cy="30" rx="18" ry="22" fill="#ff006e"/></g>',
+  crown: '<path d="M64 36 70-6l16 22 14-30 14 30 16-22 6 42z" fill="#ffbe0b" stroke="#e09f00" stroke-width="3"/>',
+  medal: '<g transform="translate(150 178)"><path d="M-8-26 0 0 8-26" stroke="#e63946" stroke-width="6" fill="none"/><circle r="13" fill="#ffbe0b" stroke="#e09f00" stroke-width="3"/></g>',
+};
+function gearOn() { return GEAR.filter(g => state.stars >= g.s).map(g => g.id).filter(id => !(id === 'hat' && state.stars >= 480)); }
+function petGear() { return gearOn().map(id => GEAR_SVG[id]).join(''); }
+function confetti() {
+  const c = document.createElement('div'); c.className = 'confetti';
+  const cols = ['#e63946', '#ffbe0b', '#2a9d8f', '#8338ec', '#ff006e', '#3a86ff'];
+  for (let i = 0; i < 40; i++) { const p = document.createElement('i'); p.style.left = Math.random() * 100 + '%'; p.style.background = rnd(cols); p.style.animationDelay = Math.random() * .6 + 's'; p.style.animationDuration = 1.6 + Math.random() * 1.2 + 's'; c.appendChild(p); }
+  document.body.appendChild(c); setTimeout(() => c.remove(), 3500);
+}
+function pagesOf(p) { const [a, b] = String(p).split('–').map(Number); const out = []; for (let i = a; i <= (b || a); i++) out.push(i); return out; }
+function bookView(p) {
+  const ov = document.createElement('div'); ov.className = 'book-ov';
+  ov.innerHTML = `<div class="book-in">${pagesOf(p).map(n => `<figure><img src="pages/p${n}.jpg" alt="صفحة ${n}"><figcaption>صفحة ${n}</figcaption></figure>`).join('')}</div><button class="ibtn book-x" aria-label="إغلاق">✕</button>`;
+  ov.onclick = e => { if (e.target === ov || e.target.closest('.book-x')) { sfx('tap'); ov.remove(); } };
+  document.body.appendChild(ov);
+}
+function bookBtn(p) { return `<button class="bookbtn" data-pages="${p}"><img src="pages/p${pagesOf(p)[0]}.jpg" alt=""><span>ص <bdi dir="ltr">${p}</bdi></span></button>`; }
+function bindBook() { document.querySelectorAll('.bookbtn').forEach(b => b.onclick = e => { e.stopPropagation(); sfx('tap'); bookView(b.dataset.pages); }); }
+
+function screenMap() {
+  curStep = null;
+  const cur = (LESSONS.find(L => L.id === nextLessonId()) || {}).unit;
+  const due = smartItems().length;
+  let h = due >= 3 ? `<button class="big-btn smart" id="smart">🔁 &nbsp;مُرَاجَعَة ذَكِيَّة</button>` : '';
+  h += '<div class="trail">';
+  UNIT_IDS.forEach((u, i) => {
+    const ls = unitLessons(u), n = ls.filter(L => state.done[L.id]).length, open = unitOpen(u), done = n === ls.length;
+    h += `<div class="stn ${i % 2 ? 'r' : 'l'}">
+      <button class="station ${open ? '' : 'lock'} ${done ? 'done' : ''} ${u == cur ? 'cur' : ''}" data-u="${u}" ${open ? '' : 'disabled'} style="--c:${UNIT_COLOR[u]}">
+        <span class="em">${open ? UNIT_STICKER[u] : '🔒'}</span>
+        <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="#e4f1ed" stroke-width="3"/><circle cx="18" cy="18" r="16" fill="none" stroke="${UNIT_COLOR[u]}" stroke-width="3" stroke-dasharray="${(n / ls.length * 100).toFixed(1)} 100" pathLength="100" transform="rotate(-90 18 18)" stroke-linecap="round"/></svg>
+      </button>
+      <div class="lbl" style="color:${UNIT_COLOR[u]}">${unitLabel(u)}<small>${n} / ${ls.length}</small></div>
+      ${u == cur ? `<div class="pet-here">${CAT('idle')}</div>` : ''}</div>`;
+  });
+  h += '</div>';
+  show(`${bar()}<div class="map journey">${h}</div>`); bindBar();
+  document.querySelectorAll('.station').forEach(b => b.onclick = () => { sfx('tap'); screenUnit(+b.dataset.u); });
+  const sm = $('#smart'); if (sm) sm.onclick = () => { sfx('tap'); startSmart(); };
+  const c = $('.station.cur'); if (c) setTimeout(() => c.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
+}
+function screenUnit(u) {
+  let h = `<h3 style="color:${UNIT_COLOR[u]}">${UNIT_STICKER[u]} ${unitLabel(u)}</h3><div class="lgrid">`;
+  for (const L of unitLessons(u)) {
+    const un = isUnlocked(L.id), d = state.done[L.id];
+    const st = d ? [1, 2, 3].map(i => IC.star(i <= d.stars ? '#f4b400' : '#d7e3df')).join('') : '';
+    h += `<button class="lc ${un ? '' : 'lock'} ${L.id === nextLessonId() ? 'next' : ''}" data-id="${L.id}" ${un ? '' : 'disabled'}>
+      <img class="pg" src="pages/p${pagesOf(L.pages)[0]}.jpg" alt="" loading="lazy">
+      <span class="n">${L.id} · ص <bdi dir="ltr">${L.pages}</bdi></span><span class="t">${L.title}</span>
+      <span class="s">${un ? st : IC.lock}</span></button>`;
+  }
+  show(`${bar()}<div class="map"><button class="big-btn sec back" id="bk">↩ الرِّحْلَة</button>${h}</div></div>`); bindBar();
+  $('#bk').onclick = () => { sfx('tap'); screenMap(); };
+  document.querySelectorAll('.lc').forEach(b => b.onclick = () => { sfx('tap'); startLesson(+b.dataset.id, false); });
+  const nx = $('.lc.next'); if (nx) setTimeout(() => nx.scrollIntoView({ block: 'center' }), 60);
+}
+function screenTreasures() {
+  const st = UNIT_IDS.map(u => `<div class="stk ${unitDone(u) ? 'on' : ''}" title="${unitLabel(u)}">${unitDone(u) ? UNIT_STICKER[u] : '?'}</div>`).join('');
+  const gr = GEAR.map(g => `<div class="gift ${state.stars >= g.s ? 'on' : ''}"><svg viewBox="0 -30 200 240">${state.stars >= g.s ? GEAR_SVG[g.id] : ''}</svg><span>${state.stars >= g.s ? g.n : g.s + ' ⭐'}</span></div>`).join('');
+  show(`${bar()}<div class="map treasures"><div class="pet-big">${CAT('happy', 'big')}</div>
+    <h3>مُلْصَقَاتِي</h3><div class="stks">${st}</div><h3>هَدَايَا القِطَّة</h3><div class="gifts">${gr}</div></div>`); bindBar();
+  say(['p_treasures']);
+}
+
+/* --- المراجعة الذكية: تجمع العناصر الضعيفة أو المستحقّة من كل الدروس --- */
+function smartItems() {
+  const now = Date.now();
+  return Object.entries(state.srs).filter(([id, v]) => v.seen > 0 && (now >= v.last + INTERVAL[v.box] * DAY || v.wrong > v.box) && !(v.box >= 4 && v.wrong === 0))
+    .map(([id, v]) => ({ id, sc: v.wrong * 2 - v.box + (now - v.last) / DAY * 0.2 })).sort((a, b) => b.sc - a.sc).map(r => r.id);
+}
+const SMART_L = { id: 0, unit: 0, type: 'smart', title: 'مُرَاجَعَة ذَكِيَّة', pages: '7' };
+function startSmart() {
+  const items = smartItems().slice(0, 8); const P = [];
+  for (const id of shuffle(items)) {
+    const t = id[0];
+    if (t === 'L') P.push({ k: 'q', game: rnd(['touch', 'clue', 'treasure']), item: id });
+    else if (t === 'S') { const [, l] = id.split(':'); const pool = ['a', 'i', 'u'].map(h => `S:${l}:${h}`); if (!pool.includes(id)) pool.push(id); P.push({ k: 'q', game: 'touch', item: id, pool }); }
+    else { const ws = Object.keys(state.srs).filter(x => x[0] === 'W' && x !== id); const pool = [id, ...shuffle(ws).slice(0, 3)]; const n = ITEM(id).parts.length; P.push({ k: 'q', game: n >= 2 && n <= 5 && Math.random() < .4 ? 'build' : 'wordpick', item: id, pool }); }
+  }
+  state.session = { lessonId: 0, plan: P, idx: 0, stars: 0, said: {}, qn: 0 }; save(); runStep();
 }
 
 /* ====================== بناء خطة الدرس ====================== */
@@ -296,12 +406,13 @@ function makePlan(L) {
     shuffle(ws).slice(0, 3).forEach(id => q('wmatch', id, { pool: ws }));
     const bw = shuffle(ws.filter(id => { const n = ITEM(id).parts.length; return n >= 2 && n <= 5; })).slice(0, 2);
     bw.forEach(id => q('build', id));
-    const rv = reviewPick('W', 1, ws); if (rv[0]) q('wordpick', rv[0], { pool: ws });
+    reviewPick('W', 2, ws).forEach(id => q('wordpick', id, { pool: [...new Set([id, ...shuffle(ws).slice(0, 3)])] }));
   }
   return P;
 }
 function poolFor(L, step) {
   if (step.pool) return step.pool;
+  if (L.type === 'smart') { const ls = []; for (const x of LESSONS) if (state.done[x.id] && x.type === 'letter') ls.push(...x.letters); return [...new Set(ls.length ? ls : ['alif', 'ba', 'ta'])].map(l => 'L:' + l); }
   if (L.type === 'review') return L.letters.map(l => 'L:' + l);
   const lp = lettersUpTo(L); const pool = lp.map(l => 'L:' + l);
   const unit = UNIT_LETTERS[L.unit]; unit.forEach(l => !lp.includes(l) && pool.push('L:' + l));
@@ -328,7 +439,7 @@ function startLesson(id, resume) {
   }
   runStep();
 }
-function curLesson() { return LESSONS.find(x => x.id === state.session.lessonId); }
+function curLesson() { return state.session.lessonId === 0 ? SMART_L : LESSONS.find(x => x.id === state.session.lessonId); }
 function dotsHTML() {
   const S = state.session; const n = S.plan.length;
   return `<div class="dots">${S.plan.map((_, i) => `<i class="${i < S.idx ? 'on' : i === S.idx ? 'cur' : ''}"></i>`).join('')}</div>`;
@@ -353,7 +464,7 @@ function stepIntro(st) {
     const it = ITEM(st.item), l = LET[it.letter];
     body = `<div class="intro-l" style="color:${l.c}" id="big">${l.g}</div>
       <div class="forms">${l.forms.map((f, i) => `<button data-i="${i}" style="color:${l.c}">${f}</button>`).join('')}</div>`;
-    seq = [...(LESSONS.find(x => x.unit === L.unit).id === L.id ? ['u_u' + L.unit] : []), 'p_new', it.key, 'st_' + it.letter];
+    seq = [...(L.id && LESSONS.find(x => x.unit === L.unit).id === L.id ? ['u_u' + L.unit] : []), 'p_new', it.key, 'st_' + it.letter];
   } else if (st.kind === 'haraka') {
     const syl = st.hs.flatMap(h => st.letters.map(l => `S:${l}:${h}`)).slice(0, 4);
     body = `<div class="row">${syl.map(id => { const it = ITEM(id); return `<button class="card" data-k="${it.key}"><span class="g" style="color:${it.color}">${it.glyph}</span></button>`; }).join('')}</div>`;
@@ -363,8 +474,8 @@ function stepIntro(st) {
     seq = ['p_listen', ...st.words.slice(0, 3).map(id => ITEM(id).key)];
   }
   curStep.replay = seq;
-  show(`${bar({ speaker: true })}${dotsHTML()}<div class="stage col" style="flex-direction:column">${CAT('idle')}${body}<button class="big-btn" id="nx">هَيَّا نَلْعَب</button></div>`);
-  bindBar();
+  show(`${bar({ speaker: true })}${dotsHTML()}<div class="stage col" style="flex-direction:column">${L.id ? bookBtn(L.pages) : ''}${CAT('idle')}${body}<button class="big-btn" id="nx">هَيَّا نَلْعَب</button></div>`);
+  bindBar(); bindBook();
   document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { sfx('tap'); say([b.dataset.k]); });
   document.querySelectorAll('.forms button').forEach(b => b.onclick = () => { sfx('tap'); say([ITEM(st.item).key]); });
   const big = $('#big'); if (big) big.onclick = () => say([ITEM(st.item).key]);
@@ -610,17 +721,23 @@ async function finishLesson() {
   const S = state.session, L = curLesson();
   const qn = S.plan.filter(s => s.k === 'q' && !s.again).length; const ratio = qn ? Math.min(1, S.stars / qn) : 1;
   const n = ratio >= .85 ? 3 : ratio >= .55 ? 2 : 1;
-  const prev = state.done[L.id]; state.done[L.id] = { stars: Math.max(n, prev ? prev.stars : 0), times: (prev ? prev.times : 0) + 1 };
+  const gearBefore = gearOn().length, unitBefore = L.id ? unitDone(L.unit) : true;
+  if (L.id) { const prev = state.done[L.id]; state.done[L.id] = { stars: Math.max(n, prev ? prev.stars : 0), times: (prev ? prev.times : 0) + 1 }; }
   state.session = null; save();
-  const nid = LESSONS.find(x => x.id === L.id + 1);
+  const newSticker = L.id && !unitBefore && unitDone(L.unit) ? UNIT_STICKER[L.unit] : '';
+  const newGear = gearOn().length > gearBefore ? GEAR.filter(g => state.stars >= g.s).pop() : null;
+  const nid = L.id ? LESSONS.find(x => x.id === L.id + 1) : null;
+  const extra = (newSticker ? `<div class="reward"><span class="big-stk">${newSticker}</span><b>مُلْصَقٌ جَدِيد!</b></div>` : '')
+    + (newGear ? `<div class="reward"><svg viewBox="0 -30 200 240" class="gift-svg">${GEAR_SVG[newGear.id]}</svg><b>هَدِيَّةٌ لِلْقِطَّة!</b></div>` : '');
   show(`${bar()}<div class="stage col celebrate" style="flex-direction:column">${CAT('happy', 'big')}
     <div class="stars-row">${[1, 2, 3].map(i => IC.star(i <= n ? '#f4b400' : '#d7e3df').replace('<svg', `<svg class="${i <= n ? 'pop' : ''}" style="animation-delay:${i * .25}s"`)).join('')}</div>
-    <h2 class="title">أَحْسَنْتَ يَا جَوَاد!</h2>
-    <div class="row">${nid ? '<button class="big-btn" id="nxt">▶ &nbsp;التَّالِي</button>' : ''}<button class="big-btn sec" id="hm">اِسْتِرَاحَة</button></div></div>`);
-  bindBar(); sfx('star');
+    <h2 class="title">أَحْسَنْتَ يَا جَوَاد!</h2>${extra ? `<div class="row">${extra}</div>` : ''}
+    <div class="row">${nid ? '<button class="big-btn" id="nxt">▶ &nbsp;التَّالِي</button>' : ''}<button class="big-btn sec" id="mp">🗺️</button><button class="big-btn sec" id="hm">اِسْتِرَاحَة</button></div></div>`);
+  bindBar(); sfx('star'); confetti();
   $('#hm').onclick = () => { sfx('tap'); screenHome(); };
+  $('#mp').onclick = () => { sfx('tap'); screenMap(); };
   const nx = $('#nxt'); if (nx) nx.onclick = () => { sfx('tap'); startLesson(nid.id, false); };
-  say(['p_done']);
+  say(['p_done', ...(newSticker ? ['p_sticker'] : []), ...(newGear ? ['p_gift'] : [])]);
 }
 
 /* ====================== للأهل ====================== */
@@ -631,7 +748,7 @@ async function screenParent() {
     <label>الكلام <input type="range" id="r-v" min="0" max="1" step="0.05" value="${state.prefs.voice}"></label>
     <label><input type="checkbox" id="c-mute" ${state.prefs.mute ? 'checked' : ''}> كتم الصوت كله</label>
     <h3>التقدّم</h3><p class="note">النجوم: ${state.stars} — الدروس المكتملة: ${Object.keys(state.done).length} من ${LESSONS.length}<br>حالة التحميل: ${offlineMsg.txt}</p>
-    <button class="btn red" id="reset">مسح التقدّم</button>
+    <button class="btn" id="dlgo">تنزيل الكتاب كاملًا / حالة التنزيل</button> <button class="btn red" id="reset">مسح التقدّم</button>
     <h3>الدروس وصفحات الكتاب</h3><p class="note">${LESSONS.map(L => `${L.id}. ${L.title} — ص ${L.pages}`).join('<br>')}</p>
     <h3>تسجيل صوتكم بدل الصوت الآلي (اختياري)</h3><p class="note">اضغطوا «سجّل» ثم «إيقاف». التسجيل يُحفظ على الجهاز فقط ويُستعمل بدل الصوت الآلي.</p><div id="recs">`;
   const groups = { 'حروف': k => k.startsWith('l_'), 'مقاطع': k => k.startsWith('s_'), 'كلمات': k => k.startsWith('w_'), 'تعليمات وتشجيع': k => /^(p_|pr_|h_|c_|st_|u_)/.test(k) };
@@ -645,6 +762,7 @@ async function screenParent() {
   $('#r-m').oninput = e => { state.prefs.music = +e.target.value; save(); applyMusic(); };
   $('#r-v').oninput = e => { state.prefs.voice = +e.target.value; save(); };
   $('#c-mute').onchange = e => { state.prefs.mute = e.target.checked; save(); applyMusic(); };
+  $('#dlgo').onclick = () => screenDownload();
   let rc = 0; $('#reset').onclick = e => { if (++rc < 2) { e.target.textContent = 'اضغط مرة أخرى للتأكيد'; return; } state.stars = 0; state.done = {}; state.srs = {}; state.session = null; state.level = 2; save(); screenHome(); };
   let mr = null, mk = null, chunks = [];
   $('#recs').onclick = async e => {
@@ -664,23 +782,68 @@ async function screenParent() {
 }
 
 /* ====================== العمل دون إنترنت ====================== */
+const DL = { running: false, paused: false, done: 0, total: 0, bytes: 0, totalBytes: 0, ready: false, err: '' };
+function dlRender() {
+  const pct = DL.totalBytes ? Math.round(DL.bytes / DL.totalBytes * 100) : 0;
+  if (DL.ready) updateOffline('جاهز للتعلّم بدون إنترنت ✓', true);
+  else if (DL.paused) updateOffline(`التنزيل متوقّف ${pct}٪ — المس للمتابعة`, false);
+  else if (DL.err) updateOffline(DL.err, false);
+  else if (DL.running) updateOffline(`جارٍ تنزيل الكتاب… ${pct}٪`, false);
+  const b = $('#dlbar'); if (b) { b.style.width = pct + '%'; $('#dlpct').textContent = pct + '٪'; $('#dlinfo').textContent = `${DL.done} من ${DL.total} ملفًا — ${(DL.bytes / 1048576).toFixed(1)} من ${(DL.totalBytes / 1048576).toFixed(1)} ميغابايت`; $('#dlmsg').textContent = offlineMsg.txt; const pb = $('#dlpause'); if (pb) { pb.textContent = DL.paused ? '▶ متابعة' : '⏸ إيقاف مؤقت'; pb.style.display = DL.ready ? 'none' : ''; } }
+}
+async function sha(buf) { const d = await crypto.subtle.digest('SHA-1', buf); return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 10); }
+async function syncMedia() {
+  if (DL.running || !window.caches) return; DL.running = true; DL.err = ''; DL.ready = false;
+  try {
+    let man; try { man = await (await fetch('precache.json', { cache: 'no-store' })).json(); } catch (e) { const c = await caches.match('precache.json'); man = c && await c.json(); }
+    if (!man || !man.media) throw new Error('no manifest');
+    const media = await caches.open('jawad-media'); const legacy = (await caches.has('jawad-legacy')) ? await caches.open('jawad-legacy') : null;
+    const base = new URL('.', location.href).pathname, have = {};
+    for (const r of await media.keys()) { const u = new URL(r.url); const rel = u.pathname.startsWith(base) ? u.pathname.slice(base.length) : u.pathname; have[decodeURIComponent(rel)] = u.searchParams.get('h'); }
+    const ents = Object.entries(man.media); DL.total = ents.length; DL.totalBytes = ents.reduce((a, [, v]) => a + v[1], 0); DL.done = 0; DL.bytes = 0;
+    const todo = [];
+    for (const [p, [h, sz]] of ents) { if (have[p] === h) { DL.done++; DL.bytes += sz; } else todo.push([p, h, sz]); }
+    dlRender();
+    const put = async (p, h, resp) => { for (const k of await media.keys(p, { ignoreSearch: true })) await media.delete(k); await media.put(`${p}?h=${h}`, resp); };
+    let i = 0;
+    const worker = async () => {
+      while (i < todo.length) {
+        if (DL.paused) return; if (!navigator.onLine && !legacy) { DL.err = 'لا يوجد إنترنت — سيُستأنف التنزيل تلقائيًا'; return; }
+        const [p, h, sz] = todo[i++]; let ok = false;
+        if (legacy) { const old = await legacy.match(p, { ignoreSearch: true }); if (old) { const buf = await old.clone().arrayBuffer(); if (await sha(buf) === h) { await put(p, h, new Response(buf, { headers: { 'Content-Type': old.headers.get('Content-Type') || '' } })); ok = true; } } }
+        for (let t = 0; !ok && t < 3; t++) { try { const r = await fetch(`${p}?h=${h}`, { cache: 'no-store' }); if (r.ok) { await put(p, h, r); ok = true; } } catch (e) { await sleep(800 * (t + 1)); } }
+        if (ok) { DL.done++; DL.bytes += sz; dlRender(); }
+      }
+    };
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    if (DL.done === DL.total) {
+      const keep = new Set(ents.map(([p, [h]]) => `${p}?h=${h}`));
+      for (const r of await media.keys()) { const u = new URL(r.url); if (![...keep].some(k => u.href.endsWith(k))) await media.delete(r); }
+      if (legacy) await caches.delete('jawad-legacy');
+      DL.ready = true; window.__offlineReady = true;
+    } else if (!DL.paused && !DL.err) DL.err = `ينقص ${DL.total - DL.done} ملفًا — سيُعاد المحاولة`;
+  } catch (e) { DL.err = 'تعذّر تجهيز العمل دون إنترنت'; }
+  DL.running = false; dlRender();
+  if (!DL.ready && !DL.paused) setTimeout(() => { if (navigator.onLine) syncMedia(); }, 15000);
+}
+window.addEventListener('online', () => { if (!DL.ready && !DL.paused) syncMedia(); });
+function screenDownload() {
+  show(`${bar()}<div class="stage col dl" style="flex-direction:column;gap:3vmin">${CAT(DL.ready ? 'happy' : 'idle', 'big')}
+    <h2 class="title">تَنْزِيلُ الكِتَاب</h2>
+    <div class="dlwrap"><div id="dlbar"></div><span id="dlpct"></span></div><p class="note" id="dlinfo"></p><p class="chip" id="dlmsg"></p>
+    <button class="big-btn sec" id="dlpause"></button></div>`); bindBar();
+  $('#dlpause').onclick = () => { sfx('tap'); DL.paused = !DL.paused; if (!DL.paused) syncMedia(); dlRender(); };
+  dlRender();
+}
 async function offlineSetup() {
   if (!('serviceWorker' in navigator) || !window.caches) { updateOffline('هذا المتصفح لا يدعم العمل دون إنترنت', false); return; }
   try {
     const reg = await navigator.serviceWorker.register('sw.js');
     if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (!window.__swReloaded) { window.__swReloaded = 1; location.reload(); } });
     reg.update().catch(() => {});
-    let man; try { man = await (await fetch('precache.json', { cache: 'no-store' })).json(); } catch (e) { const c = await caches.match('precache.json'); man = await c.json(); }
-    const cache = await caches.open('jawad-' + man.version);
-    let done = 0;
-    for (const f of man.files) {
-      if (!(await cache.match(f))) { try { await cache.add(f); } catch (e) {} }
-      done++; updateOffline(`جارٍ تنزيل المحتوى… ${Math.round(done / man.files.length * 100)}٪`, false);
-    }
-    let missing = 0; for (const f of man.files) if (!(await cache.match(f))) missing++;
-    if (!missing) { updateOffline('جاهز للتعلّم بدون إنترنت ✓', true); window.__offlineReady = true; }
-    else updateOffline(`ينقص ${missing} ملفًا — أعد فتح التطبيق مع الإنترنت`, false);
-  } catch (e) { updateOffline('تعذّر تجهيز العمل دون إنترنت', false); }
+    await navigator.serviceWorker.ready;
+  } catch (e) {}
+  syncMedia();
 }
 
 /* ====================== البدء ====================== */
@@ -690,6 +853,6 @@ document.addEventListener('contextmenu', e => e.preventDefault());
   await loadCustom();
   screenHome();
   offlineSetup();
-  window.__jawad = { state: () => state, LESSONS, ITEM, music: () => musicEl, custom: () => [...custom.keys()] };
+  window.__jawad = { DL, state: () => state, LESSONS, ITEM, music: () => musicEl, custom: () => [...custom.keys()] };
 })();
 })();
