@@ -32,16 +32,16 @@ const WORDS = {
 };
 // الصفحات: المطبوعة (وبين قوسين PDF = المطبوعة + 1)
 const LESSONS = [
-  { id: 1, unit: 1, type: 'letter', letters: ['alif'], title: 'الأَلِف', pages: '7–8' },
+  { id: 1, unit: 1, type: 'letter', letters: ['alif'], title: 'الأَلِف', pages: '6–8' },
   { id: 2, unit: 1, type: 'letter', letters: ['ba'], title: 'البَاء', pages: '9–10' },
   { id: 3, unit: 1, type: 'letter', letters: ['ta'], title: 'التَّاء', pages: '11–12' },
   { id: 4, unit: 1, type: 'letter', letters: ['tha'], title: 'الثَّاء', pages: '13–15' },
-  { id: 5, unit: 1, type: 'review', letters: ['alif','ba','ta','tha'], title: 'مُرَاجَعَة', pages: '15–16' },
+  { id: 5, unit: 1, type: 'review', letters: ['alif','ba','ta','tha'], title: 'مُرَاجَعَة', pages: '15–17' },
   { id: 6, unit: 1, type: 'haraka', h: ['a'], letters: ['alif','ba','ta','tha'], title: 'الفَتْحَة', pages: '19' },
   { id: 7, unit: 1, type: 'haraka', h: ['i'], mix: ['a'], letters: ['alif','ba','ta','tha'], title: 'الكَسْرَة', pages: '20' },
   { id: 8, unit: 1, type: 'haraka', h: ['u'], mix: ['a','i'], letters: ['alif','ba','ta','tha'], title: 'الضَّمَّة', pages: '21' },
   { id: 9, unit: 1, type: 'read', words: ['bathaa','thuba','abati','thabata'], title: 'نَقْرَأ', pages: '22' },
-  { id: 10, unit: 2, type: 'letter', letters: ['jim'], title: 'الجِيم', pages: '24–25' },
+  { id: 10, unit: 2, type: 'letter', letters: ['jim'], title: 'الجِيم', pages: '23–25' },
   { id: 11, unit: 2, type: 'letter', letters: ['ha'], title: 'الحَاء', pages: '26–28' },
   { id: 12, unit: 2, type: 'letter', letters: ['kha'], title: 'الخَاء', pages: '29–31' },
   { id: 13, unit: 2, type: 'review', letters: ['jim','ha','kha'], title: 'مُرَاجَعَة', pages: '32–34' },
