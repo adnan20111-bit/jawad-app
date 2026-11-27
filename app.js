@@ -77,12 +77,17 @@ const UNIT_NAME = { 1: 'الأُولَى', 2: 'الثَّانِيَة' };
 for (const [u, d] of Object.entries(CX.UNITS || {})) { UNIT_LETTERS[u] = d.letters; UNIT_COLOR[u] = d.color; UNIT_NAME[u] = d.name.replace('الوِحْدَةُ ', ''); }
 const UNIT_IDS = [...new Set(LESSONS.map(l => l.unit))];
 /* ====================== عناصر التعلّم ====================== */
+function partOf([l, h, m, l2]) {
+  if (m === 'z') return { key: `z_${l}_${h}_${l2}`, glyph: LET[l].g + M[h] + LET[l2].g + '\u0652' };
+  if (m === 'sh') return { key: `d_${l}_${h}`, glyph: LET[l].g + '\u0651' + M[h] };
+  return { key: `s_${l}_${h}`, glyph: LET[l].g + M[h] };
+}
 function ITEM(id) {
   const [t, a, b] = id.split(':');
   if (t === 'L') return { id, t, key: 'l_' + a, glyph: LET[a].g, color: LET[a].c, letter: a };
   if (t === 'S') return { id, t, key: `s_${a}_${b}`, glyph: LET[a].g.replace('ا', 'ا') + M[b], color: LET[a].c, letter: a, h: b };
   const w = WORDS[a];
-  return { id, t: 'W', key: 'w_' + a, glyph: w.t, color: '#33415c', word: a, parts: w.p.map(([l, h]) => ({ key: `s_${l}_${h}`, glyph: LET[l].g + M[h] })) };
+  return { id, t: 'W', key: 'w_' + a, glyph: w.t, color: '#33415c', word: a, parts: w.p.map(partOf) };
 }
 
 /* ====================== الحالة والحفظ ====================== */
