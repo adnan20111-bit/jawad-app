@@ -68,6 +68,14 @@ const CLUE_DOTS = { // موضع النقاط للُّغز البصري
   tha: { bar: 'h', dots: [[0, -1.6], [-.5, -1], [.5, -1]] }, jim: { bar: 'h', dots: [[0, 0]] }, ha: { bar: 'h', dots: [] }, kha: { bar: 'h', dots: [[0, -1]] },
 };
 
+const CX = (window.CONTENT_X || {});
+Object.assign(LET, CX.LET || {}); Object.assign(WORDS, CX.WORDS || {});
+for (const [k, v] of Object.entries(CX.PATHS || {})) PATHS[k] = v;
+Object.assign(CLUE_DOTS, CX.CLUE || {});
+LESSONS.push(...(CX.LESSONS || []));
+const UNIT_NAME = { 1: 'الأُولَى', 2: 'الثَّانِيَة' };
+for (const [u, d] of Object.entries(CX.UNITS || {})) { UNIT_LETTERS[u] = d.letters; UNIT_COLOR[u] = d.color; UNIT_NAME[u] = d.name.replace('الوِحْدَةُ ', ''); }
+const UNIT_IDS = [...new Set(LESSONS.map(l => l.unit))];
 /* ====================== عناصر التعلّم ====================== */
 function ITEM(id) {
   const [t, a, b] = id.split(':');
@@ -218,8 +226,8 @@ function updateOffline(txt, ok) { offlineMsg = { txt, ok }; const e = $('#offl')
 
 function screenLessons() {
   let h = '';
-  for (const u of [1, 2]) {
-    h += `<h3 style="color:${UNIT_COLOR[u]}">الوِحْدَة ${u === 1 ? 'الأُولَى' : 'الثَّانِيَة'}</h3><div class="lgrid">`;
+  for (const u of UNIT_IDS) {
+    h += `<h3 style="color:${UNIT_COLOR[u]}">الوِحْدَة ${UNIT_NAME[u]}</h3><div class="lgrid">`;
     for (const L of LESSONS.filter(x => x.unit === u)) {
       const un = isUnlocked(L.id), d = state.done[L.id];
       const gl = L.type === 'letter' ? LET[L.letters[0]].g : L.type === 'read' ? 'قرأ' : L.type === 'haraka' ? 'بَ' : '★';
@@ -329,7 +337,7 @@ function stepIntro(st) {
     const it = ITEM(st.item), l = LET[it.letter];
     body = `<div class="intro-l" style="color:${l.c}" id="big">${l.g}</div>
       <div class="forms">${l.forms.map((f, i) => `<button data-i="${i}" style="color:${l.c}">${f}</button>`).join('')}</div>`;
-    seq = [...(L.id === 1 ? ['u_u1'] : L.id === 10 ? ['u_u2'] : []), 'p_new', it.key, 'st_' + it.letter];
+    seq = [...(LESSONS.find(x => x.unit === L.unit).id === L.id ? ['u_u' + L.unit] : []), 'p_new', it.key, 'st_' + it.letter];
   } else if (st.kind === 'haraka') {
     const syl = st.hs.flatMap(h => st.letters.map(l => `S:${l}:${h}`)).slice(0, 4);
     body = `<div class="row">${syl.map(id => { const it = ITEM(id); return `<button class="card" data-k="${it.key}"><span class="g" style="color:${it.color}">${it.glyph}</span></button>`; }).join('')}</div>`;

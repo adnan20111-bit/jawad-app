@@ -1,4 +1,4 @@
-const VERSION='4a28bf47f8';
+const VERSION='f72f1589dd';
 const CACHE='jawad-'+VERSION;
 self.addEventListener('install',e=>{
   e.waitUntil((async()=>{
