@@ -586,6 +586,8 @@ async function offlineSetup() {
   if (!('serviceWorker' in navigator) || !window.caches) { updateOffline('هذا المتصفح لا يدعم العمل دون إنترنت', false); return; }
   try {
     const reg = await navigator.serviceWorker.register('sw.js');
+    if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (!window.__swReloaded) { window.__swReloaded = 1; location.reload(); } });
+    reg.update().catch(() => {});
     let man; try { man = await (await fetch('precache.json', { cache: 'no-store' })).json(); } catch (e) { const c = await caches.match('precache.json'); man = await c.json(); }
     const cache = await caches.open('jawad-' + man.version);
     let done = 0;

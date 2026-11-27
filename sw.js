@@ -1,11 +1,11 @@
-const VERSION='65722f15f5';
+const VERSION='5ca332fe0e';
 const CACHE='jawad-'+VERSION;
 self.addEventListener('install',e=>{
+  self.skipWaiting();
   e.waitUntil((async()=>{
     const man=await (await fetch('precache.json',{cache:'no-store'})).json();
     const c=await caches.open(CACHE);
     await c.addAll(man.files);
-    self.skipWaiting();
   })());
 });
 self.addEventListener('activate',e=>{
@@ -16,6 +16,7 @@ self.addEventListener('activate',e=>{
 });
 self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET') return;
+  if(new URL(r.url).pathname.endsWith('/precache.json')){ e.respondWith(fetch(r,{cache:'no-store'}).catch(()=>caches.match(r,{ignoreSearch:true}))); return; }
   e.respondWith((async()=>{
     const hit=await caches.match(r,{ignoreSearch:true});
     if(hit){
