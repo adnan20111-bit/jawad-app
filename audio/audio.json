@@ -1551,6 +1551,478 @@
 "text": "كَرَّمَ",
 "label": "كلمة كَرَّمَ"
 },
+"w_tn_alif_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ba_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ta_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_tha_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_jim_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ha_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_kha_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_dal_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_dhal_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ra_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_zay_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_sin_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_shin_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_sad_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_dad_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_tah_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_zah_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ain_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ghain_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_fa_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_qaf_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_kaf_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_lam_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_mim_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_nun_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_heh_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_waw_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ya_a": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_alif_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ba_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ta_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_tha_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_jim_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ha_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_kha_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_dal_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_dhal_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ra_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_zay_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_sin_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_shin_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_sad_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_dad_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_tah_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_zah_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ain_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ghain_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_fa_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_qaf_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_kaf_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_lam_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_mim_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_nun_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_heh_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_waw_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ya_i": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_alif_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ba_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ta_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_tha_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_jim_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ha_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_kha_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_dal_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_dhal_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ra_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_zay_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_sin_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_shin_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_sad_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_dad_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_tah_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_zah_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ain_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ghain_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_fa_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_qaf_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_kaf_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_lam_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_mim_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_nun_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_heh_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_waw_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_tn_ya_u": {
+"text": "",
+"label": "كلمة "
+},
+"w_abadan": {
+"text": "اَبَدًا",
+"label": "كلمة اَبَدًا"
+},
+"w_ajalan": {
+"text": "اَجَلًا",
+"label": "كلمة اَجَلًا"
+},
+"w_hasanan": {
+"text": "حَسَنًا",
+"label": "كلمة حَسَنًا"
+},
+"w_amalan": {
+"text": "عَمَلًا",
+"label": "كلمة عَمَلًا"
+},
+"w_qalaman": {
+"text": "قَلَمًا",
+"label": "كلمة قَلَمًا"
+},
+"w_kutuban": {
+"text": "كُتُبًا",
+"label": "كلمة كُتُبًا"
+},
+"w_dhikran": {
+"text": "ذِكْرًا",
+"label": "كلمة ذِكْرًا"
+},
+"w_rizqan": {
+"text": "رِزْقًا",
+"label": "كلمة رِزْقًا"
+},
+"w_matharan": {
+"text": "مَطَرًا",
+"label": "كلمة مَطَرًا"
+},
+"w_saliman": {
+"text": "سَلِيمًا",
+"label": "كلمة سَلِيمًا"
+},
+"w_hakiman": {
+"text": "حَكِيمًا",
+"label": "كلمة حَكِيمًا"
+},
+"w_aliman": {
+"text": "عَلِيمًا",
+"label": "كلمة عَلِيمًا"
+},
+"w_kabiran": {
+"text": "كَبِيرًا",
+"label": "كلمة كَبِيرًا"
+},
+"w_rasulan": {
+"text": "رَسُولًا",
+"label": "كلمة رَسُولًا"
+},
+"w_muhammadan": {
+"text": "مُحَمَّدًا",
+"label": "كلمة مُحَمَّدًا"
+},
+"w_ilmin": {
+"text": "عِلْمٍ",
+"label": "كلمة عِلْمٍ"
+},
+"w_dhikrin": {
+"text": "ذِكْرٍ",
+"label": "كلمة ذِكْرٍ"
+},
+"w_khayrin": {
+"text": "خَيْرٍ",
+"label": "كلمة خَيْرٍ"
+},
+"w_nasrin": {
+"text": "نَصْرٍ",
+"label": "كلمة نَصْرٍ"
+},
+"w_qalamin": {
+"text": "قَلَمٍ",
+"label": "كلمة قَلَمٍ"
+},
+"w_shahrin": {
+"text": "شَهْرٍ",
+"label": "كلمة شَهْرٍ"
+},
+"w_kitabin": {
+"text": "كِتَابٍ",
+"label": "كلمة كِتَابٍ"
+},
+"w_baytin": {
+"text": "بَيْتٍ",
+"label": "كلمة بَيْتٍ"
+},
+"w_kabirin": {
+"text": "كَبِيرٍ",
+"label": "كلمة كَبِيرٍ"
+},
+"w_alimin": {
+"text": "عَلِيمٍ",
+"label": "كلمة عَلِيمٍ"
+},
+"w_hakimin": {
+"text": "حَكِيمٍ",
+"label": "كلمة حَكِيمٍ"
+},
+"w_aminin": {
+"text": "أَمِينٍ",
+"label": "كلمة أَمِينٍ"
+},
+"w_sabilin": {
+"text": "سَبِيلٍ",
+"label": "كلمة سَبِيلٍ"
+},
+"w_safarin": {
+"text": "سَفَرٍ",
+"label": "كلمة سَفَرٍ"
+},
+"w_thamarun": {
+"text": "ثَمَرٌ",
+"label": "كلمة ثَمَرٌ"
+},
+"w_masadun": {
+"text": "مَسَدٌ",
+"label": "كلمة مَسَدٌ"
+},
+"w_badun": {
+"text": "بَعْضٌ",
+"label": "كلمة بَعْضٌ"
+},
+"w_hasanun": {
+"text": "حَسَنٌ",
+"label": "كلمة حَسَنٌ"
+},
+"w_ajrun": {
+"text": "اَجْرٌ",
+"label": "كلمة اَجْرٌ"
+},
 "u_u3": {
 "text": "الوِحْدَةُ الثَّالِثَة",
 "label": "وحدة"
@@ -1581,6 +2053,10 @@
 },
 "u_u10": {
 "text": "الوِحْدَةُ العَاشِرَة، الشَّدَّة",
+"label": "وحدة"
+},
+"u_u11": {
+"text": "التَّنْوِين",
 "label": "وحدة"
 },
 "h_aa": {
@@ -2138,5 +2614,373 @@
 "d_ra_i": {
 "text": "حُرِّمَ",
 "label": "مقطع مشدد"
+},
+"t_alif_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ba_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ta_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_tha_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_jim_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ha_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_kha_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_dal_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_dhal_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ra_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_zay_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_sin_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_shin_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_sad_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_dad_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_tah_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_zah_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ain_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ghain_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_fa_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_qaf_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_kaf_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_lam_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_mim_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_nun_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_heh_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_waw_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ya_a": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_alif_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ba_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ta_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_tha_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_jim_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ha_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_kha_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_dal_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_dhal_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ra_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_zay_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_sin_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_shin_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_sad_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_dad_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_tah_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_zah_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ain_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ghain_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_fa_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_qaf_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_kaf_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_lam_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_mim_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_nun_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_heh_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_waw_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ya_i": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_alif_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ba_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ta_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_tha_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_jim_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ha_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_kha_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_dal_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_dhal_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ra_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_zay_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_sin_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_shin_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_sad_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_dad_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_tah_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_zah_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ain_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ghain_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_fa_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_qaf_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_kaf_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_lam_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_mim_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_nun_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_heh_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_waw_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"t_ya_u": {
+"text": "ن",
+"label": "مقطع منون"
+},
+"z_dhal_i_kaf": {
+"text": "ذِكْرًا",
+"label": "مقطع بسكون"
+},
+"z_ra_i_zay": {
+"text": "رِزْقًا",
+"label": "مقطع بسكون"
+},
+"z_ain_i_lam": {
+"text": "عِلْمٍ",
+"label": "مقطع بسكون"
+},
+"z_kha_a_ya": {
+"text": "خَيْرٍ",
+"label": "مقطع بسكون"
+},
+"z_nun_a_sad": {
+"text": "نَصْرٍ",
+"label": "مقطع بسكون"
+},
+"z_shin_a_heh": {
+"text": "شَهْرٍ",
+"label": "مقطع بسكون"
+},
+"z_ba_a_ain": {
+"text": "بَعْضٌ",
+"label": "مقطع بسكون"
+},
+"z_alif_a_jim": {
+"text": "اَجْرٌ",
+"label": "مقطع بسكون"
 }
 }
