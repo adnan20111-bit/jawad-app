@@ -83,3 +83,25 @@ svg{display:block}
 
 .card.w.long{width:80vmin;max-width:94vw;height:12vmin}.card.w.long .g{font-size:6vmin;line-height:1.2;padding-top:0}
 .card.w.xl{width:94vmin;max-width:96vw;height:12vmin}.card.w.xl .g{font-size:4.8vmin;line-height:1.2;padding-top:0}
+
+.slots{display:flex;gap:2vmin;direction:rtl;justify-content:center;flex-wrap:wrap}
+.slot{min-width:16vmin;height:16vmin;border-radius:3.5vmin;border:.8vmin dashed #9ccfc4;background:#fff;display:grid;place-items:center;font-size:10vmin;font-weight:700;color:#33415c;padding:0 1.5vmin;line-height:1.4}
+.slot.ok{border-style:solid;border-color:var(--ok);background:#e7f6e7;animation:pop .4s ease}
+.slots.done .slot{border-color:var(--orange)}
+.tiles{display:flex;gap:3vmin;justify-content:center;flex-wrap:wrap}
+.tile{min-width:18vmin;height:18vmin;border-radius:4vmin;background:#fff;border:.7vmin solid #e4f1ed;box-shadow:0 1vmin 0 #d9e8e4;font-size:11vmin;font-weight:700;color:#4281a4;padding:0 2vmin;line-height:1.4;transition:transform .15s}
+.tile:active{transform:scale(.95)}
+.tile.used{visibility:hidden}
+.tile.no{animation:shake .4s ease;border-color:#f0b4a8}
+.tile.hint{animation:pulse .8s ease 3;border-color:var(--orange)}
+.gems{display:flex;gap:2vmin}
+.gems i{width:6vmin;height:6vmin;border-radius:50%;background:#e4f1ed;border:.5vmin solid #cfe3dd;transition:all .3s}
+.gems i.on{background:#f6b93b;border-color:#e58e26;transform:scale(1.2)}
+.chests{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5vmin}
+.chest{width:19vmin;height:17vmin;border-radius:3vmin;background:linear-gradient(#b5651d 0 38%,#8b4513 38% 44%,#c97b2e 44%);border:.7vmin solid #6b3410;position:relative;display:grid;place-items:center;box-shadow:0 1vmin 0 #5a2c0d}
+.chest .g{font-size:9vmin;font-weight:700;background:#fffaf0;border-radius:2vmin;padding:0 1.5vmin;line-height:1.35;margin-top:3vmin}
+.chest.open{background:linear-gradient(#ffe08a,#f6b93b);border-color:#e58e26;animation:pop .5s ease}
+.chest.open::after{content:'💎';position:absolute;top:-4vmin;font-size:6vmin}
+.chest.no{animation:shake .4s ease}
+.chest.hint{animation:pulse .8s ease 3;border-color:var(--orange)}
+@media (orientation:portrait){.chests{grid-template-columns:repeat(3,1fr)}}

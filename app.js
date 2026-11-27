@@ -269,6 +269,7 @@ function makePlan(L) {
     P.push({ k: 'intro', kind: 'letter', item: T });
     q('touch', T);
     if (rv[0]) q('touch', rv[0]);
+    if (prior.length) q('treasure', T);
     q('write', T);
     q('clue', T);
     q('touch', T);
@@ -280,17 +281,21 @@ function makePlan(L) {
     ls.forEach(id => q('touch', id));
     shuffle(ls).slice(0, 3).forEach(id => q('clue', id));
     shuffle(ls).slice(0, 3).forEach(id => q('match', id));
+    q('treasure', shuffle(ls)[0]);
     const weak = ls.slice().sort((a, b) => srsGet(b).wrong - srsGet(a).wrong)[0]; q('write', weak);
   } else if (L.type === 'haraka') {
     P.push({ k: 'intro', kind: 'haraka', hs: L.h, letters: L.letters });
     const pool = sylPool(L); const targets = shuffle(L.h.flatMap(h => L.letters.map(l => `S:${l}:${h}`)));
     const n = Math.min(7, targets.length);
     targets.slice(0, n).forEach(id => q('touch', id, { pool }));
+    q('treasure', targets[n % targets.length], { pool });
     const rv = reviewPick('S', 1, targets.slice(0, n)); if (rv[0]) q('touch', rv[0], { pool });
   } else if (L.type === 'read') {
     const ws = L.words.map(w => 'W:' + w); P.push({ k: 'intro', kind: 'read', words: ws });
     shuffle(ws).slice(0, 5).forEach(id => q('wordpick', id, { pool: ws }));
     shuffle(ws).slice(0, 3).forEach(id => q('wmatch', id, { pool: ws }));
+    const bw = shuffle(ws.filter(id => { const n = ITEM(id).parts.length; return n >= 2 && n <= 5; })).slice(0, 2);
+    bw.forEach(id => q('build', id));
     const rv = reviewPick('W', 1, ws); if (rv[0]) q('wordpick', rv[0], { pool: ws });
   }
   return P;
@@ -336,6 +341,8 @@ function runStep() {
   const st = S.plan[S.idx]; curStep = st; lockInput = false;
   if (st.k === 'intro') return stepIntro(st);
   if (st.game === 'write') return stepWrite(st);
+  if (st.game === 'build') return stepBuild(st);
+  if (st.game === 'treasure') return stepTreasure(st);
   return stepChoice(st);
 }
 
@@ -431,6 +438,72 @@ async function onPick(st, it, btn) {
 function adapt(good) {
   if (good) { state.streak = Math.max(0, state.streak) + 1; if (state.streak >= 4 && state.level < 3) { state.level = 3; state.streak = 0; } }
   else { state.streak = Math.min(0, state.streak) - 1; if (state.streak <= -3 && state.level > 2) { state.level = 2; state.streak = 0; } }
+}
+
+
+/* --- أرتّب وأكوّن: ترتيب المقاطع لتكوين الكلمة --- */
+async function gameWin(st, it, wrongTotal) {
+  const S = state.session; lockInput = true; sfx('ok'); setCat('happy');
+  srsRecord(it.id, wrongTotal === 0 ? 'first' : wrongTotal < 3 ? 'retry' : 'fail'); adapt(wrongTotal === 0);
+  S.stars++; state.stars++; save(); const sn = $('#starN'); if (sn) sn.textContent = state.stars;
+  const praise = ['pr_' + Math.floor(Math.random() * 11)];
+  await say([it.key, ...praise]); await sleep(300); nextStep();
+}
+function stepBuild(st) {
+  const S = state.session, it = ITEM(st.item), parts = it.parts;
+  const order = shuffle(parts.map((_, i) => i)); if (order.every((v, i) => v === i) && parts.length > 1) order.reverse();
+  let pos = 0, wrong = 0, miss = 0;
+  const first = !S.said.build; S.said.build = 1;
+  curStep.replay = [it.key];
+  show(`${bar({ speaker: true })}${dotsHTML()}<div class="stage col" style="flex-direction:column;gap:3vmin">${CAT('idle')}
+    <div class="slots">${parts.map((_, i) => `<span class="slot" data-s="${i}"></span>`).join('')}</div>
+    <div class="tiles">${order.map(i => `<button class="tile" data-p="${i}">${parts[i].glyph}</button>`).join('')}</div></div>`);
+  bindBar();
+  const hint = () => { const t = $(`.tile[data-p="${pos}"]`); t && t.classList.add('hint'); };
+  document.querySelectorAll('.tile').forEach(b => b.onclick = async () => {
+    if (lockInput || b.classList.contains('used')) return;
+    const i = +b.dataset.p;
+    if (parts[i].glyph === parts[pos].glyph) {
+      sfx('tap'); document.querySelectorAll('.tile.hint').forEach(x => x.classList.remove('hint'));
+      const real = (i === pos) ? b : ($(`.tile[data-p="${pos}"]:not(.used)`) || b);
+      real.classList.add('used'); const sl = $(`.slot[data-s="${pos}"]`); sl.textContent = parts[pos].glyph; sl.classList.add('ok');
+      say([parts[pos].key]); pos++; miss = 0;
+      if (pos === parts.length) { await sleep(500); $('.slots').classList.add('done'); gameWin(st, it, wrong); }
+    } else {
+      wrong++; miss++; b.classList.add('no'); sfx('no'); setCat('think'); setTimeout(() => b.classList.remove('no'), 450);
+      if (miss >= 2) { hint(); say(['p_look', parts[pos].key]); } else say(['p_try', parts[pos].key]);
+    }
+  });
+  say(first ? ['p_build', it.key] : [it.key]);
+}
+
+/* --- أبحث عن الكنز: العثور على كل نسخ الهدف بين الصناديق --- */
+function stepTreasure(st) {
+  const L = curLesson(), S = state.session, it = ITEM(st.item);
+  const pool = poolFor(L, st).filter(x => x !== it.id && ITEM(x).glyph !== it.glyph);
+  const nT = state.level >= 3 ? 3 : 2, nBox = state.level >= 3 ? 8 : 6;
+  const others = shuffle(pool); const ds = []; for (let k = 0; ds.length < nBox - nT && others.length; k++) ds.push(others[k % Math.min(others.length, 3)]);
+  const boxes = shuffle([...Array(nT).fill(it.id), ...ds]);
+  let found = 0, wrong = 0;
+  const first = !S.said.treasure; S.said.treasure = 1;
+  curStep.replay = [it.key];
+  show(`${bar({ speaker: true })}${dotsHTML()}<div class="stage col" style="flex-direction:column;gap:2.5vmin">${CAT('idle')}
+    <div class="gems">${Array(nT).fill('<i></i>').join('')}</div>
+    <div class="chests">${boxes.map((id, i) => { const o = ITEM(id); return `<button class="chest" data-i="${i}" ${id === it.id ? 'data-correct="1"' : ''}><span class="g" style="color:${o.color}">${o.glyph}</span></button>`; }).join('')}</div></div>`);
+  bindBar();
+  document.querySelectorAll('.chest').forEach(b => b.onclick = async () => {
+    if (lockInput || b.classList.contains('open')) return;
+    if (b.hasAttribute('data-correct')) {
+      b.classList.add('open'); sfx('ok'); document.querySelectorAll('.gems i')[found].classList.add('on'); found++;
+      document.querySelectorAll('.chest.hint').forEach(x => x.classList.remove('hint'));
+      if (found === nT) { await sleep(400); gameWin(st, it, wrong); } else say([it.key]);
+    } else {
+      wrong++; b.classList.add('no'); sfx('no'); setCat('think'); setTimeout(() => b.classList.remove('no'), 450);
+      if (wrong >= 2) { const c = $('.chest[data-correct]:not(.open)'); c && c.classList.add('hint'); say(['p_look', it.key]); }
+      else say(['p_try', it.key]);
+    }
+  });
+  say(first ? ['p_treasure', it.key] : [it.key]);
 }
 
 /* --- الكتابة بالإصبع --- */
