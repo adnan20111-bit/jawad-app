@@ -101,6 +101,7 @@ let state = (() => {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return s; } catch (e) {}
   return { v: 1, stars: 0, done: {}, srs: {}, level: 2, streak: 0, session: null, prefs: { music: 0.25, voice: 1, mute: false, mv: 2 } };
 })();
+if (!state.prefs.lang) state.prefs.lang = 'tr';
 if (!state.prefs.mv || state.prefs.mv < 2) { state.prefs.music = Math.min(state.prefs.music, 0.25); state.prefs.mv = 2; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
@@ -108,7 +109,9 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catc
 let AUD = {};
 const custom = new Map(); // key -> blob url (تسجيلات الأهل)
 let voiceTok = 0, curAudio = null, musicEl = null, ducked = false, musicStarted = false;
-const urlOf = k => custom.get(k) || `audio/${k}.mp3`;
+let TRA = {};
+const isTR = () => state.prefs.lang === 'tr';
+const urlOf = k => custom.get(k) || (isTR() && TRA[k] ? `audio/tr/${k}.mp3` : `audio/${k}.mp3`);
 function vVol() { return state.prefs.mute ? 0 : state.prefs.voice; }
 function applyMusic() {
   if (!musicEl) return;
@@ -210,7 +213,18 @@ function bindBar() {
   const s = $('#b-spk'); if (s) s.onclick = () => { if (curStep && curStep.replay) say(curStep.replay); };
 }
 function fitLong() { app.querySelectorAll('.card.w .g').forEach(g => { const n = g.textContent.replace(/[\u064B-\u065F\u0670\s]/g, '').length; if (n > 12 || /\s/.test(g.textContent.trim())) g.parentElement.classList.add(n > 22 ? 'xl' : 'long'); }); }
-function show(html) { screenTok++; stopVoice(); app.innerHTML = html; fitLong(); applyMusic(); }
+const UI_TR = [["جاهز للتعلّم بدون إنترنت ✓", "İnternetsiz öğrenmeye hazır ✓"], ["أَحْسَنْتَ يَا جَوَاد!", "Aferin Cevad!"], ["أَسْمَاءُ الأَنْبِيَاء", "Peygamber isimleri"], ["هَدِيَّةٌ لِلْقِطَّة!", "Kediye hediye!"], ["مُرَاجَعَة ذَكِيَّة", "Akıllı tekrar"], ["تَنْزِيلُ الكِتَاب", "Kitabı indir"], ["هَدَايَا القِطَّة", "Kedinin hediyeleri"], ["جَوَاد يَتَعَلَّم", "Cevad öğreniyor"], ["لَفْظُ الجَلَالَة", "Lafzatullah"], ["مُلْصَقٌ جَدِيد!", "Yeni çıkartma!"], ["سُوَرٌ قَصِيرَة", "Kısa sureler"], ["هَيَّا نَلْعَب", "Hadi oynayalım"], ["مَدُّ الأَلِف", "Elif ile med"], ["اِسْتِرَاحَة", "Mola"], ["مُلْصَقَاتِي", "Çıkartmalarım"], ["مَدُّ الوَاو", "Vav ile med"], ["مَدُّ اليَاء", "Ye ile med"], ["جارٍ التحقق…", "Kontrol ediliyor…"], ["⏸ إيقاف مؤقت", "⏸ Duraklat"], ["التَّنْوِين", "Tenvin"], ["الرِّحْلَة", "Yolculuk"], ["مُرَاجَعَة", "Tekrar"], ["الحَرَكَات", "Harekeler"], ["التَّالِي", "Sonraki"], ["الفَتْحَة", "Üstün"], ["الكَسْرَة", "Esre"], ["الضَّمَّة", "Ötre"], ["السُّكُون", "Cezm"], ["الشَّدَّة", "Şedde"], ["كُنُوزِي", "Hazinelerim"], ["▶ متابعة", "▶ Devam"], ["اِلْعَب", "Oyna"], ["نَقْرَأ", "Okuyalım"], ["ميدالية", "Madalya"], ["الأَلِف", "Elif"], ["التَّاء", "Te"], ["الثَّاء", "Se"], ["الدَّال", "Dal"], ["الذَّال", "Zel"], ["الرَّاء", "Ra"], ["الزَّاي", "Ze"], ["السِّين", "Sin"], ["الشِّين", "Şın"], ["الصَّاد", "Sad"], ["الضَّاد", "Dad"], ["الطَّاء", "Tı"], ["الظَّاء", "Zı"], ["العَيْن", "Ayın"], ["الغَيْن", "Gayın"], ["اللَّام", "Lam"], ["النُّون", "Nun"], ["المَدّ", "Med"], ["فيونكة", "Fiyonk"], ["نظّارة", "Gözlük"], ["البَاء", "Be"], ["الجِيم", "Cim"], ["الحَاء", "Ha"], ["الخَاء", "Hı"], ["الفَاء", "Fe"], ["القَاف", "Kaf"], ["الكَاف", "Kef"], ["المِيم", "Mim"], ["الهَاء", "He"], ["الوَاو", "Vav"], ["اليَاء", "Ye"], ["قبّعة", "Şapka"], ["بالون", "Balon"], ["وشاح", "Atkı"], ["تاج", "Taç"]];
+function trDom(root) {
+  if (!isTR() || root.querySelector('.parent')) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  for (const n of nodes) {
+    if (n.parentElement.closest('.card,.tile,.slot,.chest,.g,.slots')) continue;   // محتوى عربي للتعلّم: لا يُترجم
+    let t = n.nodeValue; if (!/[؀-ۿ]/.test(t)) continue;
+    for (const [a, b] of UI_TR) if (t.includes(a)) t = t.split(a).join('⁦' + b + '⁩');
+    n.nodeValue = t;
+  }
+}
+function show(html) { screenTok++; stopVoice(); app.innerHTML = html; fitLong(); trDom(app); applyMusic(); }
 
 /* ====================== الشاشة الرئيسية ====================== */
 function isUnlocked(id) { return id === 1 || !!state.done[id - 1]; }
@@ -238,7 +252,7 @@ function screenHome() {
   const down = () => { t = setTimeout(() => { t = null; screenParent(); }, 2000); }; const up = () => { if (t) clearTimeout(t); t = null; };
   g.addEventListener('pointerdown', down); g.addEventListener('pointerup', up); g.addEventListener('pointerleave', up); g.addEventListener('pointercancel', up);
 }
-function updateOffline(txt, ok) { offlineMsg = { txt, ok }; const e = $('#offl'); if (e) { e.textContent = txt; e.classList.toggle('good', !!ok); } }
+function updateOffline(txt, ok) { offlineMsg = { txt, ok }; const e = $('#offl'); if (e) { e.textContent = txt; trDom(e.parentElement || e); e.classList.toggle('good', !!ok); } }
 
 function screenLessons() {
   let h = '';
@@ -296,7 +310,7 @@ function bookView(p) {
   ov.onclick = e => { if (e.target === ov || e.target.closest('.book-x')) { sfx('tap'); ov.remove(); } };
   document.body.appendChild(ov);
 }
-function bookBtn(p) { return `<button class="bookbtn" data-pages="${p}"><img src="pages/p${pagesOf(p)[0]}.jpg" alt=""><span>ص <bdi dir="ltr">${p}</bdi></span></button>`; }
+function bookBtn(p) { return `<button class="bookbtn" data-pages="${p}"><img src="pages/p${pagesOf(p)[0]}.jpg" alt=""><span>${isTR() ? `<span dir="ltr">S. ${p}</span>` : `ص <bdi dir="ltr">${p}</bdi>`}</span></button>`; }
 function bindBook() { document.querySelectorAll('.bookbtn').forEach(b => b.onclick = e => { e.stopPropagation(); sfx('tap'); bookView(b.dataset.pages); }); }
 
 function screenMap() {
@@ -328,7 +342,7 @@ function screenUnit(u) {
     const st = d ? [1, 2, 3].map(i => IC.star(i <= d.stars ? '#f4b400' : '#d7e3df')).join('') : '';
     h += `<button class="lc ${un ? '' : 'lock'} ${L.id === nextLessonId() ? 'next' : ''}" data-id="${L.id}" ${un ? '' : 'disabled'}>
       <img class="pg" src="pages/p${pagesOf(L.pages)[0]}.jpg" alt="" loading="lazy">
-      <span class="n">${L.id} · ص <bdi dir="ltr">${L.pages}</bdi></span><span class="t">${L.title}</span>
+      <span class="n">${isTR() ? `<span dir="ltr">${L.id} · S. ${L.pages}</span>` : `${L.id} · ص <bdi dir="ltr">${L.pages}</bdi>`}</span><span class="t">${L.title}</span>
       <span class="s">${un ? st : IC.lock}</span></button>`;
   }
   show(`${bar()}<div class="map"><button class="big-btn sec back" id="bk">↩ الرِّحْلَة</button>${h}</div></div>`); bindBar();
@@ -749,6 +763,8 @@ async function screenParent() {
     <label>الموسيقى <input type="range" id="r-m" min="0" max="1" step="0.05" value="${state.prefs.music}"></label>
     <label>الكلام <input type="range" id="r-v" min="0" max="1" step="0.05" value="${state.prefs.voice}"></label>
     <label><input type="checkbox" id="c-mute" ${state.prefs.mute ? 'checked' : ''}> كتم الصوت كله</label>
+    <h3>لغة الشرح لجواد / Açıklama dili</h3><p class="note">الحروف والمقاطع والكلمات والسور تبقى بالعربية دائمًا. التعليمات والتشجيع وأسماء الحروف (Elif، Be…) والحركات (üstün، esre، ötre) تتبع اللغة المختارة.</p>
+    <label><input type="radio" name="lang" value="tr" ${state.prefs.lang === 'tr' ? 'checked' : ''}> Türkçe</label> &nbsp; <label><input type="radio" name="lang" value="ar" ${state.prefs.lang !== 'tr' ? 'checked' : ''}> العربية</label>
     <h3>التقدّم</h3><p class="note">النجوم: ${state.stars} — الدروس المكتملة: ${Object.keys(state.done).length} من ${LESSONS.length}<br>حالة التحميل: ${offlineMsg.txt}</p>
     <button class="btn" id="dlgo">تنزيل الكتاب كاملًا / حالة التنزيل</button> <button class="btn red" id="reset">مسح التقدّم</button>
     <details><summary>الدروس وصفحات الكتاب (${LESSONS.length})</summary><p class="note">${LESSONS.map(L => `${L.id}. ${L.title} — ص ${L.pages}`).join('<br>')}</p></details>
@@ -757,7 +773,7 @@ async function screenParent() {
   const groups = { '⭐ أصوات التشجيع — سجّلوها بصوتكم': PRAISE, 'حروف': k => k.startsWith('l_'), 'مقاطع': k => k.startsWith('s_'), 'مقاطع السكون والشدّة والتنوين': k => /^(z_|d_|t_|dt_)/.test(k), 'كلمات وآيات': k => k.startsWith('w_'), 'تعليمات أخرى': k => !PRAISE(k) && /^(p_|h_|c_|st_|u_)/.test(k) };
   for (const [gn, f] of Object.entries(groups)) {
     const ks = keys.filter(f); h += `<details ${gn.startsWith('⭐') ? 'open' : ''}><summary>${gn} (${ks.length}) — المسجَّل: ${ks.filter(k => custom.has(k)).length}</summary>`;
-    for (const k of ks) h += `<div class="rec ${custom.has(k) ? 'has' : ''}" data-k="${k}"><b>${AUD[k].label} — ${AUD[k].text}</b><button class="btn" data-a="play">استمع</button><button class="btn" data-a="rec">سجّل</button><button class="btn" data-a="del">حذف</button></div>`;
+    for (const k of ks) h += `<div class="rec ${custom.has(k) ? 'has' : ''}" data-k="${k}"><b>${AUD[k].label} — ${AUD[k].text}${TRA[k] ? ' / <span dir="ltr">' + TRA[k].text + '</span>' : ''}</b><button class="btn" data-a="play">استمع</button><button class="btn" data-a="rec">سجّل</button><button class="btn" data-a="del">حذف</button></div>`;
     h += '</details>';
   }
   h += '</div>';
@@ -767,6 +783,7 @@ async function screenParent() {
   $('#r-v').oninput = e => { state.prefs.voice = +e.target.value; save(); };
   $('#c-mute').onchange = e => { state.prefs.mute = e.target.checked; save(); applyMusic(); };
   $('#dlgo').onclick = () => screenDownload();
+  document.querySelectorAll('input[name=lang]').forEach(r => r.onchange = () => { state.prefs.lang = r.value; save(); sfx('ok'); say(['pr_0']); });
   let rc = 0; $('#reset').onclick = e => { if (++rc < 2) { e.target.textContent = 'اضغط مرة أخرى للتأكيد'; return; } state.stars = 0; state.done = {}; state.srs = {}; state.session = null; state.level = 2; save(); screenHome(); };
   let mr = null, mk = null, chunks = [];
   $('#recs').onclick = async e => {
@@ -789,11 +806,12 @@ async function screenParent() {
 const DL = { running: false, paused: false, done: 0, total: 0, bytes: 0, totalBytes: 0, ready: false, err: '' };
 function dlRender() {
   const pct = DL.totalBytes ? Math.round(DL.bytes / DL.totalBytes * 100) : 0;
-  if (DL.ready) updateOffline('جاهز للتعلّم بدون إنترنت ✓', true);
-  else if (DL.paused) updateOffline(`التنزيل متوقّف ${pct}٪ — المس للمتابعة`, false);
-  else if (DL.err) updateOffline(DL.err, false);
-  else if (DL.running) updateOffline(`جارٍ تنزيل الكتاب… ${pct}٪`, false);
-  const b = $('#dlbar'); if (b) { b.style.width = pct + '%'; $('#dlpct').textContent = pct + '٪'; $('#dlinfo').textContent = `${DL.done} من ${DL.total} ملفًا — ${(DL.bytes / 1048576).toFixed(1)} من ${(DL.totalBytes / 1048576).toFixed(1)} ميغابايت`; $('#dlmsg').textContent = offlineMsg.txt; const pb = $('#dlpause'); if (pb) { pb.textContent = DL.paused ? '▶ متابعة' : '⏸ إيقاف مؤقت'; pb.style.display = DL.ready ? 'none' : ''; } }
+  const X = (a, t) => isTR() ? t : a;
+  if (DL.ready) updateOffline(X('جاهز للتعلّم بدون إنترنت ✓', 'İnternetsiz öğrenmeye hazır ✓'), true);
+  else if (DL.paused) updateOffline(X(`التنزيل متوقّف ${pct}٪ — المس للمتابعة`, `İndirme duraklatıldı %${pct} — devam için dokun`), false);
+  else if (DL.err) updateOffline(X(DL.err, 'İnternet yok — bağlanınca devam edecek'), false);
+  else if (DL.running) updateOffline(X(`جارٍ تنزيل الكتاب… ${pct}٪`, `Kitap indiriliyor… %${pct}`), false);
+  const b = $('#dlbar'); if (b) { b.style.width = pct + '%'; $('#dlpct').textContent = isTR() ? '%' + pct : pct + '٪'; $('#dlinfo').textContent = isTR() ? `${DL.done} / ${DL.total} dosya — ${(DL.bytes / 1048576).toFixed(1)} / ${(DL.totalBytes / 1048576).toFixed(1)} MB` : `${DL.done} من ${DL.total} ملفًا — ${(DL.bytes / 1048576).toFixed(1)} من ${(DL.totalBytes / 1048576).toFixed(1)} ميغابايت`; $('#dlmsg').textContent = offlineMsg.txt; const pb = $('#dlpause'); if (pb) { pb.textContent = DL.paused ? '▶ متابعة' : '⏸ إيقاف مؤقت'; pb.style.display = DL.ready ? 'none' : ''; } }
 }
 async function sha(buf) { const d = await crypto.subtle.digest('SHA-1', buf); return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 10); }
 async function syncMedia() {
@@ -854,6 +872,7 @@ async function offlineSetup() {
 document.addEventListener('contextmenu', e => e.preventDefault());
 (async () => {
   try { AUD = await (await fetch('audio/audio.json')).json(); } catch (e) {}
+  try { TRA = await (await fetch('audio/tr/audio.json')).json(); } catch (e) {}
   await loadCustom();
   screenHome();
   offlineSetup();
