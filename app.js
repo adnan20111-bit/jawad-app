@@ -224,7 +224,7 @@ function bindBar() {
   const s = $('#b-spk'); if (s) s.onclick = () => { if (curStep && curStep.replay) say(curStep.replay); };
 }
 function fitLong() { app.querySelectorAll('.card.w .g').forEach(g => { const n = g.textContent.replace(/[\u064B-\u065F\u0670\s]/g, '').length; if (n > 12 || /\s/.test(g.textContent.trim())) g.parentElement.classList.add(n > 22 ? 'xl' : 'long'); }); }
-const UI_TR = [["جاهز للتعلّم بدون إنترنت ✓", "İnternetsiz öğrenmeye hazır ✓"], ["أَحْسَنْتَ يَا جَوَاد!", "Aferin Cevad!"], ["أَسْمَاءُ الأَنْبِيَاء", "Peygamber isimleri"], ["هَدِيَّةٌ لِلْقِطَّة!", "Kediye hediye!"], ["مُرَاجَعَة ذَكِيَّة", "Akıllı tekrar"], ["تَنْزِيلُ الكِتَاب", "Kitabı indir"], ["هَدَايَا القِطَّة", "Kedinin hediyeleri"], ["جَوَاد يَتَعَلَّم", "Cevad öğreniyor"], ["لَفْظُ الجَلَالَة", "Lafzatullah"], ["مُلْصَقٌ جَدِيد!", "Yeni çıkartma!"], ["سُوَرٌ قَصِيرَة", "Kısa sureler"], ["هَيَّا نَلْعَب", "Hadi oynayalım"], ["مَدُّ الأَلِف", "Elif ile med"], ["اِسْتِرَاحَة", "Mola"], ["مُلْصَقَاتِي", "Çıkartmalarım"], ["مَدُّ الوَاو", "Vav ile med"], ["مَدُّ اليَاء", "Ye ile med"], ["جارٍ التحقق…", "Kontrol ediliyor…"], ["⏸ إيقاف مؤقت", "⏸ Duraklat"], ["التَّنْوِين", "Tenvin"], ["الرِّحْلَة", "Yolculuk"], ["مُرَاجَعَة", "Tekrar"], ["الحَرَكَات", "Harekeler"], ["التَّالِي", "Sonraki"], ["الفَتْحَة", "Üstün"], ["الكَسْرَة", "Esre"], ["الضَّمَّة", "Ötre"], ["السُّكُون", "Cezm"], ["الشَّدَّة", "Şedde"], ["كُنُوزِي", "Hazinelerim"], ["▶ متابعة", "▶ Devam"], ["اِلْعَب", "Oyna"], ["نَقْرَأ", "Okuyalım"], ["ميدالية", "Madalya"], ["الأَلِف", "Elif"], ["التَّاء", "Te"], ["الثَّاء", "Se"], ["الدَّال", "Dal"], ["الذَّال", "Zel"], ["الرَّاء", "Ra"], ["الزَّاي", "Ze"], ["السِّين", "Sin"], ["الشِّين", "Şın"], ["الصَّاد", "Sad"], ["الضَّاد", "Dad"], ["الطَّاء", "Tı"], ["الظَّاء", "Zı"], ["العَيْن", "Ayın"], ["الغَيْن", "Gayın"], ["اللَّام", "Lam"], ["النُّون", "Nun"], ["المَدّ", "Med"], ["فيونكة", "Fiyonk"], ["نظّارة", "Gözlük"], ["البَاء", "Be"], ["الجِيم", "Cim"], ["الحَاء", "Ha"], ["الخَاء", "Hı"], ["الفَاء", "Fe"], ["القَاف", "Kaf"], ["الكَاف", "Kef"], ["المِيم", "Mim"], ["الهَاء", "He"], ["الوَاو", "Vav"], ["اليَاء", "Ye"], ["قبّعة", "Şapka"], ["بالون", "Balon"], ["وشاح", "Atkı"], ["تاج", "Taç"]];
+const UI_TR = [["وَقْتُ الاسْتِرَاحَة", "Mola zamanı"], ["البَالُونَات", "Balonlar"], ["الرَّسْم", "Resim"], ["الرَّقْص", "Dans"], ["جاهز للتعلّم بدون إنترنت ✓", "İnternetsiz öğrenmeye hazır ✓"], ["أَحْسَنْتَ يَا جَوَاد!", "Aferin Cevad!"], ["أَسْمَاءُ الأَنْبِيَاء", "Peygamber isimleri"], ["هَدِيَّةٌ لِلْقِطَّة!", "Kediye hediye!"], ["مُرَاجَعَة ذَكِيَّة", "Akıllı tekrar"], ["تَنْزِيلُ الكِتَاب", "Kitabı indir"], ["هَدَايَا القِطَّة", "Kedinin hediyeleri"], ["جَوَاد يَتَعَلَّم", "Cevad öğreniyor"], ["لَفْظُ الجَلَالَة", "Lafzatullah"], ["مُلْصَقٌ جَدِيد!", "Yeni çıkartma!"], ["سُوَرٌ قَصِيرَة", "Kısa sureler"], ["هَيَّا نَلْعَب", "Hadi oynayalım"], ["مَدُّ الأَلِف", "Elif ile med"], ["اِسْتِرَاحَة", "Mola"], ["مُلْصَقَاتِي", "Çıkartmalarım"], ["مَدُّ الوَاو", "Vav ile med"], ["مَدُّ اليَاء", "Ye ile med"], ["جارٍ التحقق…", "Kontrol ediliyor…"], ["⏸ إيقاف مؤقت", "⏸ Duraklat"], ["التَّنْوِين", "Tenvin"], ["الرِّحْلَة", "Yolculuk"], ["مُرَاجَعَة", "Tekrar"], ["الحَرَكَات", "Harekeler"], ["التَّالِي", "Sonraki"], ["الفَتْحَة", "Üstün"], ["الكَسْرَة", "Esre"], ["الضَّمَّة", "Ötre"], ["السُّكُون", "Cezm"], ["الشَّدَّة", "Şedde"], ["كُنُوزِي", "Hazinelerim"], ["▶ متابعة", "▶ Devam"], ["اِلْعَب", "Oyna"], ["نَقْرَأ", "Okuyalım"], ["ميدالية", "Madalya"], ["الأَلِف", "Elif"], ["التَّاء", "Te"], ["الثَّاء", "Se"], ["الدَّال", "Dal"], ["الذَّال", "Zel"], ["الرَّاء", "Ra"], ["الزَّاي", "Ze"], ["السِّين", "Sin"], ["الشِّين", "Şın"], ["الصَّاد", "Sad"], ["الضَّاد", "Dad"], ["الطَّاء", "Tı"], ["الظَّاء", "Zı"], ["العَيْن", "Ayın"], ["الغَيْن", "Gayın"], ["اللَّام", "Lam"], ["النُّون", "Nun"], ["المَدّ", "Med"], ["فيونكة", "Fiyonk"], ["نظّارة", "Gözlük"], ["البَاء", "Be"], ["الجِيم", "Cim"], ["الحَاء", "Ha"], ["الخَاء", "Hı"], ["الفَاء", "Fe"], ["القَاف", "Kaf"], ["الكَاف", "Kef"], ["المِيم", "Mim"], ["الهَاء", "He"], ["الوَاو", "Vav"], ["اليَاء", "Ye"], ["قبّعة", "Şapka"], ["بالون", "Balon"], ["وشاح", "Atkı"], ["تاج", "Taç"]];
 function trDom(root) {
   if (!isTR() || root.querySelector('.parent')) return;
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
@@ -251,13 +251,14 @@ function screenHome() {
       ${CAT('idle', 'big')}
       <h1 class="title">جَوَاد يَتَعَلَّم</h1>
       <button class="big-btn" id="go">▶ &nbsp;اِلْعَب</button>
-      <div class="row"><button class="big-btn sec" id="lessons">🗺️ &nbsp;الرِّحْلَة</button><button class="big-btn sec" id="trs">🎁 &nbsp;كُنُوزِي</button></div>
+      <div class="row"><button class="big-btn sec" id="lessons">🗺️ &nbsp;الرِّحْلَة</button><button class="big-btn sec" id="trs">🎁 &nbsp;كُنُوزِي</button><button class="big-btn sec" id="brk">🎈 &nbsp;اِسْتِرَاحَة</button></div>
       <div class="chip ${offlineMsg.ok ? 'good' : ''}" id="offl">${offlineMsg.txt}</div>
     </div>`);
   bindBar();
   $('#go').onclick = () => { sfx('tap'); startMusic(); startLesson(resume || nid, true); };
   $('#lessons').onclick = () => { sfx('tap'); startMusic(); screenMap(); };
   $('#trs').onclick = () => { sfx('tap'); startMusic(); screenTreasures(); };
+  $('#brk').onclick = () => { sfx('tap'); startMusic(); screenBreak(); };
   $('#offl').onclick = () => { sfx('tap'); screenDownload(); };
   let t = null; const g = $('#gear');
   const down = () => { t = setTimeout(() => { t = null; screenParent(); }, 2000); }; const up = () => { if (t) clearTimeout(t); t = null; };
@@ -761,10 +762,92 @@ async function finishLesson() {
     <h2 class="title">أَحْسَنْتَ يَا جَوَاد!</h2>${extra ? `<div class="row">${extra}</div>` : ''}
     <div class="row">${nid ? '<button class="big-btn" id="nxt">▶ &nbsp;التَّالِي</button>' : ''}<button class="big-btn sec" id="mp">🗺️</button><button class="big-btn sec" id="hm">اِسْتِرَاحَة</button></div></div>`);
   bindBar(); sfx('star'); confetti();
-  $('#hm').onclick = () => { sfx('tap'); screenHome(); };
+  $('#hm').onclick = () => { sfx('tap'); screenBreak(); };
   $('#mp').onclick = () => { sfx('tap'); screenMap(); };
   const nx = $('#nxt'); if (nx) nx.onclick = () => { sfx('tap'); startLesson(nid.id, false); };
   say(['p_done', ...(newSticker ? ['p_sticker'] : []), ...(newGear ? ['p_gift'] : [])]);
+}
+
+/* ====================== الاستراحة ====================== */
+function learnedLetters() { const ls = []; for (const x of LESSONS) if (state.done[x.id] && x.letters) ls.push(...x.letters); const u = [...new Set(ls)]; return u.length ? u : ['alif', 'ba', 'ta', 'tha']; }
+function screenBreak() {
+  curStep = null;
+  show(`${bar()}<div class="stage col" style="flex-direction:column;gap:3vmin">${CAT('happy')}
+    <h2 class="title">وَقْتُ الاسْتِرَاحَة</h2>
+    <div class="row brk">
+      <button class="brk-b" id="bk-bal" style="--c:#ff006e"><span>🎈</span><b>البَالُونَات</b></button>
+      <button class="brk-b" id="bk-draw" style="--c:#3a86ff"><span>🎨</span><b>الرَّسْم</b></button>
+      <button class="brk-b" id="bk-dance" style="--c:#8338ec"><span>🕺</span><b>الرَّقْص</b></button></div></div>`);
+  bindBar();
+  $('#bk-bal').onclick = () => { sfx('tap'); breakBalloons(); };
+  $('#bk-draw').onclick = () => { sfx('tap'); breakDraw(); };
+  $('#bk-dance').onclick = () => { sfx('tap'); breakDance(); };
+  say(['p_break']);
+}
+function breakBack() { return `<button class="ibtn brk-back" id="bk-back" aria-label="رجوع">↩</button>`; }
+function bindBack(cleanup) { $('#bk-back').onclick = () => { sfx('tap'); cleanup && cleanup(); screenBreak(); }; }
+
+/* فرقعة البالونات */
+function breakBalloons() {
+  show(`${bar()}<div class="sky" id="sky">${breakBack()}<div class="popn" id="popn">0</div></div>`); bindBar();
+  const sky = $('#sky'), ls = learnedLetters(), cols = ['#ff006e', '#3a86ff', '#ffbe0b', '#2a9d8f', '#8338ec', '#fb5607', '#7cb518'];
+  let n = 0, alive = true; const tok = screenTok;
+  const spawn = () => {
+    if (!alive || tok !== screenTok) return;
+    const b = document.createElement('button'); b.className = 'balloon';
+    const hasL = Math.random() < .55, l = rnd(ls);
+    b.style.left = (5 + Math.random() * 80) + '%'; b.style.setProperty('--c', rnd(cols)); b.style.animationDuration = (6 + Math.random() * 4) + 's';
+    b.innerHTML = hasL ? `<span>${LET[l].g}</span>` : '';
+    b.onpointerdown = () => { if (b.classList.contains('pop')) return; b.classList.add('pop'); sfx('pop'); n++; $('#popn').textContent = n; if (hasL) say(['l_' + l]); if (n % 10 === 0) { confetti(); say(['pr_' + Math.floor(Math.random() * 11)]); } setTimeout(() => b.remove(), 350); };
+    b.addEventListener('animationend', () => b.remove());
+    sky.appendChild(b); setTimeout(spawn, 700 + Math.random() * 600);
+  };
+  bindBack(() => { alive = false; });
+  say(['p_balloons']); spawn();
+}
+
+/* لوح الرسم الحرّ */
+function breakDraw() {
+  const cols = ['#e63946', '#fb5607', '#ffbe0b', '#7cb518', '#2a9d8f', '#3a86ff', '#8338ec', '#ff006e', '#6d4c41', '#1d3557'];
+  const stamps = ['⭐', '🐱', '🌙', '🌸', '❤️', '🐟', '☀️', '🎈'];
+  show(`${bar()}<div class="drawwrap">${breakBack()}<canvas id="pad"></canvas>
+    <div class="tools"><div class="pal">${cols.map((c, i) => `<button class="sw ${i === 0 ? 'on' : ''}" data-c="${c}" style="background:${c}"></button>`).join('')}
+      <button class="sw er" data-c="erase">🧽</button></div>
+      <div class="pal">${stamps.map(s => `<button class="st" data-s="${s}">${s}</button>`).join('')}<button class="st clr" id="clr">🗑️</button></div></div></div>`); bindBar();
+  const cv = $('#pad'), ctx = cv.getContext('2d'), r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.scale(dpr, dpr); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, r.width, r.height);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  let color = cols[0], stamp = null, last = null;
+  const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); const p = pos(e);
+    if (stamp) { ctx.font = `${Math.min(r.width, r.height) * .12}px serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(stamp, p[0], p[1]); sfx('pop'); return; }
+    last = p; ctx.beginPath(); ctx.arc(p[0], p[1], (color === 'erase' ? 22 : 7), 0, 7); ctx.fillStyle = color === 'erase' ? '#fff' : color; ctx.fill(); };
+  cv.onpointermove = e => { if (!last) return; const p = pos(e); ctx.strokeStyle = color === 'erase' ? '#fff' : color; ctx.lineWidth = color === 'erase' ? 44 : 14; ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); last = p; };
+  cv.onpointerup = cv.onpointercancel = () => { last = null; };
+  document.querySelectorAll('.sw').forEach(b => b.onclick = () => { sfx('tap'); color = b.dataset.c; stamp = null; document.querySelectorAll('.sw,.st').forEach(x => x.classList.remove('on')); b.classList.add('on'); });
+  document.querySelectorAll('.st[data-s]').forEach(b => b.onclick = () => { sfx('tap'); stamp = b.dataset.s; document.querySelectorAll('.sw,.st').forEach(x => x.classList.remove('on')); b.classList.add('on'); });
+  $('#clr').onclick = () => { sfx('no'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, r.width, r.height); };
+  bindBack(); say(['p_draw']);
+}
+
+/* رقصة القطة والحركة */
+function breakDance() {
+  const MV = ['🐸', '🙌', '👃', '🌀', '👏', '🦶', '✈️', '🗿'];
+  show(`${bar()}<div class="stage col dance" style="flex-direction:column;gap:2vmin">${breakBack()}<div class="dcat">${CAT('happy', 'big')}</div>
+    <div class="mvem" id="mvem">🎵</div><div class="dots" id="dprog">${MV.map(() => '<i></i>').join('')}</div></div>`); bindBar();
+  const tok = screenTok, oldLv = state.prefs.music;
+  if (!musicStarted) startMusic(); if (musicEl) musicEl.volume = Math.max(musicEl.volume, 0.35);   // الموسيقى أعلى قليلًا أثناء الرقص فقط
+  let i = 0; const order = shuffle(MV.map((_, k) => k));
+  const next = async () => {
+    if (tok !== screenTok) return;
+    if (i >= order.length) { confetti(); sfx('star'); await say(['p_done']); if (tok === screenTok) screenBreak(); return; }
+    const k = order[i]; $('#mvem').textContent = MV[k]; $('#mvem').classList.remove('bump'); void $('#mvem').offsetWidth; $('#mvem').classList.add('bump');
+    document.querySelectorAll('#dprog i')[i].classList.add('on'); i++;
+    await say(['mv_' + k]); if (musicEl) musicEl.volume = Math.max(musicEl.volume, 0.35);
+    setTimeout(next, 4500);
+  };
+  bindBack(() => { applyMusic(); });
+  say(['p_dance']).then(() => setTimeout(next, 600));
 }
 
 /* ====================== للأهل ====================== */
