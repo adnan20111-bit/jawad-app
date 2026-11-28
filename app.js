@@ -749,11 +749,12 @@ async function screenParent() {
     <label><input type="checkbox" id="c-mute" ${state.prefs.mute ? 'checked' : ''}> كتم الصوت كله</label>
     <h3>التقدّم</h3><p class="note">النجوم: ${state.stars} — الدروس المكتملة: ${Object.keys(state.done).length} من ${LESSONS.length}<br>حالة التحميل: ${offlineMsg.txt}</p>
     <button class="btn" id="dlgo">تنزيل الكتاب كاملًا / حالة التنزيل</button> <button class="btn red" id="reset">مسح التقدّم</button>
-    <h3>الدروس وصفحات الكتاب</h3><p class="note">${LESSONS.map(L => `${L.id}. ${L.title} — ص ${L.pages}`).join('<br>')}</p>
+    <details><summary>الدروس وصفحات الكتاب (${LESSONS.length})</summary><p class="note">${LESSONS.map(L => `${L.id}. ${L.title} — ص ${L.pages}`).join('<br>')}</p></details>
     <h3>تسجيل صوتكم بدل الصوت الآلي (اختياري)</h3><p class="note">اضغطوا «سجّل» ثم «إيقاف». التسجيل يُحفظ على الجهاز فقط ويُستعمل بدل الصوت الآلي.</p><div id="recs">`;
-  const groups = { 'حروف': k => k.startsWith('l_'), 'مقاطع': k => k.startsWith('s_'), 'مقاطع السكون والشدّة والتنوين': k => /^(z_|d_|t_|dt_)/.test(k), 'كلمات وآيات': k => k.startsWith('w_'), 'تعليمات وتشجيع': k => /^(p_|pr_|h_|c_|st_|u_)/.test(k) };
+  const PRAISE = k => /^pr_/.test(k) || ['p_done', 'p_hello', 'p_pause', 'p_sticker', 'p_gift', 'p_treasures'].includes(k);
+  const groups = { '⭐ أصوات التشجيع — سجّلوها بصوتكم': PRAISE, 'حروف': k => k.startsWith('l_'), 'مقاطع': k => k.startsWith('s_'), 'مقاطع السكون والشدّة والتنوين': k => /^(z_|d_|t_|dt_)/.test(k), 'كلمات وآيات': k => k.startsWith('w_'), 'تعليمات أخرى': k => !PRAISE(k) && /^(p_|h_|c_|st_|u_)/.test(k) };
   for (const [gn, f] of Object.entries(groups)) {
-    const ks = keys.filter(f); h += `<details><summary>${gn} (${ks.length}) — المسجَّل: ${ks.filter(k => custom.has(k)).length}</summary>`;
+    const ks = keys.filter(f); h += `<details ${gn.startsWith('⭐') ? 'open' : ''}><summary>${gn} (${ks.length}) — المسجَّل: ${ks.filter(k => custom.has(k)).length}</summary>`;
     for (const k of ks) h += `<div class="rec ${custom.has(k) ? 'has' : ''}" data-k="${k}"><b>${AUD[k].label} — ${AUD[k].text}</b><button class="btn" data-a="play">استمع</button><button class="btn" data-a="rec">سجّل</button><button class="btn" data-a="del">حذف</button></div>`;
     h += '</details>';
   }
