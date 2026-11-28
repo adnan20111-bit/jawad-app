@@ -156,3 +156,8 @@ svg{display:block}
 #offl{cursor:pointer}
 
 .parent details{margin:1.5vmin 0;background:#fff;border-radius:2vmin;padding:1vmin 2vmin}.parent summary{font-size:4.6vmin;font-weight:700;cursor:pointer;padding:1vmin 0}
+
+.mus-pop{direction:ltr;position:fixed;top:13vmin;left:2vmin;z-index:60;background:#fff;border-radius:4vmin;box-shadow:0 1.2vmin 3vmin rgba(0,0,0,.18);padding:2vmin;display:flex;gap:2vmin;align-items:center;animation:pop .25s ease}
+.mus-pop b{font-size:6vmin}
+.mus-pop button{width:14vmin;height:14vmin;border-radius:3vmin;border:.6vmin solid #e4f1ed;background:#f7fbfa;font-size:7vmin}
+.mus-pop button.on{border-color:#2a9d8f;background:#e3f4f1}

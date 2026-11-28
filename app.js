@@ -99,10 +99,10 @@ function ITEM(id) {
 const KEY = 'jawad.v1';
 let state = (() => {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return s; } catch (e) {}
-  return { v: 1, stars: 0, done: {}, srs: {}, level: 2, streak: 0, session: null, prefs: { music: 0.25, voice: 1, mute: false, mv: 2 } };
+  return { v: 1, stars: 0, done: {}, srs: {}, level: 2, streak: 0, session: null, prefs: { music: 0.12, voice: 1, mute: false, mv: 3, lang: 'tr' } };
 })();
 if (!state.prefs.lang) state.prefs.lang = 'tr';
-if (!state.prefs.mv || state.prefs.mv < 2) { state.prefs.music = Math.min(state.prefs.music, 0.25); state.prefs.mv = 2; }
+if (!state.prefs.mv || state.prefs.mv < 3) { state.prefs.music = state.prefs.mute ? 0 : Math.min(state.prefs.music, 0.12); state.prefs.mv = 3; state.prefs.mute = false; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
 /* ====================== الصوت ====================== */
@@ -204,12 +204,23 @@ function bar(opts = {}) {
     <div class="stars">${IC.star('#f4b400')}<span id="starN">${state.stars}</span></div>
     <div class="row" style="gap:2vmin">
       ${opts.speaker ? `<button class="ibtn big" id="b-spk" aria-label="أعد الصوت">${IC.spk}</button>` : ''}
-      <button class="ibtn" id="b-mute" aria-label="كتم">${state.prefs.mute ? IC.mute : IC.note}</button>
+      <button class="ibtn" id="b-mute" aria-label="الموسيقى">${(state.prefs.music > 0 ? IC.note : IC.mute)}</button>
     </div></div>`;
+}
+const MUS_LV = [[0, '🔇'], [0.06, '🔈'], [0.12, '🔉'], [0.3, '🔊']];
+function musicPanel(btn) {
+  const old = $('.mus-pop'); if (old) { old.remove(); return; }
+  const pop = document.createElement('div'); pop.className = 'mus-pop';
+  const cur = MUS_LV.reduce((b, l) => Math.abs(l[0] - state.prefs.music) < Math.abs(b[0] - state.prefs.music) ? l : b);
+  pop.innerHTML = `<b>🎵</b>` + MUS_LV.map(([v, ic]) => `<button data-v="${v}" class="${v === cur[0] ? 'on' : ''}">${ic}</button>`).join('');
+  pop.onclick = e => { const b = e.target.closest('button'); if (!b) return; state.prefs.music = +b.dataset.v; state.prefs.mute = false; save(); if (!musicStarted && state.prefs.music > 0) startMusic(); applyMusic();
+    pop.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); btn.innerHTML = state.prefs.music > 0 ? IC.note : IC.mute; setTimeout(() => pop.remove(), 700); };
+  document.body.appendChild(pop);
+  setTimeout(() => document.addEventListener('pointerdown', function h(e) { if (!pop.contains(e.target) && e.target !== btn) { pop.remove(); document.removeEventListener('pointerdown', h); } }), 50);
 }
 function bindBar() {
   const h = $('#b-home'); if (h) h.onclick = () => { sfx('tap'); stopVoice(); screenHome(); };
-  const m = $('#b-mute'); if (m) m.onclick = () => { state.prefs.mute = !state.prefs.mute; save(); applyMusic(); m.innerHTML = state.prefs.mute ? IC.mute : IC.note; };
+  const m = $('#b-mute'); if (m) m.onclick = () => { sfx('tap'); musicPanel(m); };
   const s = $('#b-spk'); if (s) s.onclick = () => { if (curStep && curStep.replay) say(curStep.replay); };
 }
 function fitLong() { app.querySelectorAll('.card.w .g').forEach(g => { const n = g.textContent.replace(/[\u064B-\u065F\u0670\s]/g, '').length; if (n > 12 || /\s/.test(g.textContent.trim())) g.parentElement.classList.add(n > 22 ? 'xl' : 'long'); }); }
@@ -235,7 +246,7 @@ function screenHome() {
   const nid = nextLessonId(), resume = state.session && state.session.lessonId;
   show(`<div class="bar"><button class="ibtn" id="gear" aria-label="للأهل">${IC.gear}</button>
       <div class="stars">${IC.star('#f4b400')}<span>${state.stars}</span></div>
-      <button class="ibtn" id="b-mute">${state.prefs.mute ? IC.mute : IC.note}</button></div>
+      <button class="ibtn" id="b-mute" aria-label="الموسيقى">${(state.prefs.music > 0 ? IC.note : IC.mute)}</button></div>
     <div class="stage col" style="flex-direction:column">
       ${CAT('idle', 'big')}
       <h1 class="title">جَوَاد يَتَعَلَّم</h1>
