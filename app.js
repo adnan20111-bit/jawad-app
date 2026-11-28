@@ -111,7 +111,7 @@ const custom = new Map(); // key -> blob url (تسجيلات الأهل)
 let voiceTok = 0, curAudio = null, musicEl = null, ducked = false, musicStarted = false;
 let TRA = {};
 const isTR = () => state.prefs.lang === 'tr';
-const urlOf = k => custom.get(k) || (isTR() && TRA[k] ? `audio/tr/${k}.mp3` : `audio/${k}.mp3`);
+const urlOf = k => custom.get(k) || ((isTR() || k.startsWith('tw_')) && TRA[k] ? `audio/tr/${k}.mp3` : `audio/${k}.mp3`);
 function vVol() { return state.prefs.mute ? 0 : state.prefs.voice; }
 // الموسيقى عبر Web Audio: مستوى الصوت يعمل على آيفون أيضًا (iOS يتجاهل خاصية volume لعناصر الصوت)
 let actx = null, mGain = null, mSrc = null, mLoading = null, danceBoost = false;
@@ -234,7 +234,7 @@ function bindBar() {
   const s = $('#b-spk'); if (s) s.onclick = () => { if (curStep && curStep.replay) say(curStep.replay); };
 }
 function fitLong() { app.querySelectorAll('.card.w .g').forEach(g => { const n = g.textContent.replace(/[\u064B-\u065F\u0670\s]/g, '').length; if (n > 12 || /\s/.test(g.textContent.trim())) g.parentElement.classList.add(n > 22 ? 'xl' : 'long'); }); }
-const UI_TR = [["وَقْتُ الاسْتِرَاحَة", "Mola zamanı"], ["البَالُونَات", "Balonlar"], ["الرَّسْم", "Resim"], ["الرَّقْص", "Dans"], ["جاهز للتعلّم بدون إنترنت ✓", "İnternetsiz öğrenmeye hazır ✓"], ["أَحْسَنْتَ يَا جَوَاد!", "Aferin Cevad!"], ["أَسْمَاءُ الأَنْبِيَاء", "Peygamber isimleri"], ["هَدِيَّةٌ لِلْقِطَّة!", "Kediye hediye!"], ["مُرَاجَعَة ذَكِيَّة", "Akıllı tekrar"], ["تَنْزِيلُ الكِتَاب", "Kitabı indir"], ["هَدَايَا القِطَّة", "Kedinin hediyeleri"], ["جَوَاد يَتَعَلَّم", "Cevad öğreniyor"], ["لَفْظُ الجَلَالَة", "Lafzatullah"], ["مُلْصَقٌ جَدِيد!", "Yeni çıkartma!"], ["سُوَرٌ قَصِيرَة", "Kısa sureler"], ["هَيَّا نَلْعَب", "Hadi oynayalım"], ["مَدُّ الأَلِف", "Elif ile med"], ["اِسْتِرَاحَة", "Mola"], ["مُلْصَقَاتِي", "Çıkartmalarım"], ["مَدُّ الوَاو", "Vav ile med"], ["مَدُّ اليَاء", "Ye ile med"], ["جارٍ التحقق…", "Kontrol ediliyor…"], ["⏸ إيقاف مؤقت", "⏸ Duraklat"], ["التَّنْوِين", "Tenvin"], ["الرِّحْلَة", "Yolculuk"], ["مُرَاجَعَة", "Tekrar"], ["الحَرَكَات", "Harekeler"], ["التَّالِي", "Sonraki"], ["الفَتْحَة", "Üstün"], ["الكَسْرَة", "Esre"], ["الضَّمَّة", "Ötre"], ["السُّكُون", "Cezm"], ["الشَّدَّة", "Şedde"], ["كُنُوزِي", "Hazinelerim"], ["▶ متابعة", "▶ Devam"], ["اِلْعَب", "Oyna"], ["نَقْرَأ", "Okuyalım"], ["ميدالية", "Madalya"], ["الأَلِف", "Elif"], ["التَّاء", "Te"], ["الثَّاء", "Se"], ["الدَّال", "Dal"], ["الذَّال", "Zel"], ["الرَّاء", "Ra"], ["الزَّاي", "Ze"], ["السِّين", "Sin"], ["الشِّين", "Şın"], ["الصَّاد", "Sad"], ["الضَّاد", "Dad"], ["الطَّاء", "Tı"], ["الظَّاء", "Zı"], ["العَيْن", "Ayın"], ["الغَيْن", "Gayın"], ["اللَّام", "Lam"], ["النُّون", "Nun"], ["المَدّ", "Med"], ["فيونكة", "Fiyonk"], ["نظّارة", "Gözlük"], ["البَاء", "Be"], ["الجِيم", "Cim"], ["الحَاء", "Ha"], ["الخَاء", "Hı"], ["الفَاء", "Fe"], ["القَاف", "Kaf"], ["الكَاف", "Kef"], ["المِيم", "Mim"], ["الهَاء", "He"], ["الوَاو", "Vav"], ["اليَاء", "Ye"], ["قبّعة", "Şapka"], ["بالون", "Balon"], ["وشاح", "Atkı"], ["تاج", "Taç"]];
+const UI_TR = [["كَلِمَاتِي", "Kelimelerim"], ["وَقْتُ الاسْتِرَاحَة", "Mola zamanı"], ["البَالُونَات", "Balonlar"], ["الرَّسْم", "Resim"], ["الرَّقْص", "Dans"], ["جاهز للتعلّم بدون إنترنت ✓", "İnternetsiz öğrenmeye hazır ✓"], ["أَحْسَنْتَ يَا جَوَاد!", "Aferin Cevad!"], ["أَسْمَاءُ الأَنْبِيَاء", "Peygamber isimleri"], ["هَدِيَّةٌ لِلْقِطَّة!", "Kediye hediye!"], ["مُرَاجَعَة ذَكِيَّة", "Akıllı tekrar"], ["تَنْزِيلُ الكِتَاب", "Kitabı indir"], ["هَدَايَا القِطَّة", "Kedinin hediyeleri"], ["جَوَاد يَتَعَلَّم", "Cevad öğreniyor"], ["لَفْظُ الجَلَالَة", "Lafzatullah"], ["مُلْصَقٌ جَدِيد!", "Yeni çıkartma!"], ["سُوَرٌ قَصِيرَة", "Kısa sureler"], ["هَيَّا نَلْعَب", "Hadi oynayalım"], ["مَدُّ الأَلِف", "Elif ile med"], ["اِسْتِرَاحَة", "Mola"], ["مُلْصَقَاتِي", "Çıkartmalarım"], ["مَدُّ الوَاو", "Vav ile med"], ["مَدُّ اليَاء", "Ye ile med"], ["جارٍ التحقق…", "Kontrol ediliyor…"], ["⏸ إيقاف مؤقت", "⏸ Duraklat"], ["التَّنْوِين", "Tenvin"], ["الرِّحْلَة", "Yolculuk"], ["مُرَاجَعَة", "Tekrar"], ["الحَرَكَات", "Harekeler"], ["التَّالِي", "Sonraki"], ["الفَتْحَة", "Üstün"], ["الكَسْرَة", "Esre"], ["الضَّمَّة", "Ötre"], ["السُّكُون", "Cezm"], ["الشَّدَّة", "Şedde"], ["كُنُوزِي", "Hazinelerim"], ["▶ متابعة", "▶ Devam"], ["اِلْعَب", "Oyna"], ["نَقْرَأ", "Okuyalım"], ["ميدالية", "Madalya"], ["الأَلِف", "Elif"], ["التَّاء", "Te"], ["الثَّاء", "Se"], ["الدَّال", "Dal"], ["الذَّال", "Zel"], ["الرَّاء", "Ra"], ["الزَّاي", "Ze"], ["السِّين", "Sin"], ["الشِّين", "Şın"], ["الصَّاد", "Sad"], ["الضَّاد", "Dad"], ["الطَّاء", "Tı"], ["الظَّاء", "Zı"], ["العَيْن", "Ayın"], ["الغَيْن", "Gayın"], ["اللَّام", "Lam"], ["النُّون", "Nun"], ["المَدّ", "Med"], ["فيونكة", "Fiyonk"], ["نظّارة", "Gözlük"], ["البَاء", "Be"], ["الجِيم", "Cim"], ["الحَاء", "Ha"], ["الخَاء", "Hı"], ["الفَاء", "Fe"], ["القَاف", "Kaf"], ["الكَاف", "Kef"], ["المِيم", "Mim"], ["الهَاء", "He"], ["الوَاو", "Vav"], ["اليَاء", "Ye"], ["قبّعة", "Şapka"], ["بالون", "Balon"], ["وشاح", "Atkı"], ["تاج", "Taç"]];
 function trDom(root) {
   if (!isTR() || root.querySelector('.parent')) return;
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
@@ -295,6 +295,9 @@ function screenLessons() {
 }
 
 /* ====================== الرحلة والمكافآت ====================== */
+const PIC = {"alif": ["Arı", "🐝", "أَرْنَب", "🐰"], "ba": ["Balık", "🐟", "بَطَّة", "🦆"], "ta": ["Tavşan", "🐰", "تُفَّاحَة", "🍎"], "tha": ["Saat", "⏰", "ثَعْلَب", "🦊"], "jim": ["Civciv", "🐥", "جَمَل", "🐪"], "ha": ["Havuç", "🥕", "حِصَان", "🐴"], "kha": ["Hıyar", "🥒", "خَرُوف", "🐑"], "dal": ["Dondurma", "🍦", "دُبّ", "🐻"], "dhal": ["Zebra", "🦓", "ذُرَة", "🌽"], "ra": ["Roket", "🚀", "رِيشَة", "🪶"], "zay": ["Zürafa", "🦒", "زَرَافَة", "🦒"], "sin": ["Sincap", "🐿️", "سَمَكَة", "🐟"], "shin": ["Şemsiye", "☂️", "شَمْس", "☀️"], "sad": ["Sabun", "🧼", "صَارُوخ", "🚀"], "dad": ["Domates", "🍅", "ضِفْدَع", "🐸"], "tah": ["Top", "⚽", "طَائِرَة", "✈️"], "zah": ["Zil", "🔔", "ظَرْف", "✉️"], "ain": ["Ayı", "🐻", "عِنَب", "🍇"], "ghain": ["Gemi", "🚢", "غَيْمَة", "☁️"], "fa": ["Fil", "🐘", "فِيل", "🐘"], "qaf": ["Kuş", "🐦", "قِطَّة", "🐱"], "kaf": ["Kedi", "🐱", "كَلْب", "🐶"], "lam": ["Limon", "🍋", "لَيْمُون", "🍋"], "mim": ["Muz", "🍌", "مَوْز", "🍌"], "nun": ["Nane", "🌿", "نَحْلَة", "🐝"], "heh": ["Hediye", "🎁", "هِلَال", "🌙"], "waw": ["Vapur", "⛴️", "وَرْدَة", "🌹"], "ya": ["Yumurta", "🥚", "يَد", "✋"]};
+const picHTML = l => { const [t, e, a, ae] = PIC[l]; return `<div class="pics"><button class="picb" data-k="tw_${l}"><span>${e}</span><b dir="ltr">${t}</b></button><button class="picb" data-k="aw_${l}"><span>${ae}</span><b>${a}</b></button></div>`; };
+
 const UNIT_STICKER = { 1: '🐪', 2: '🌙', 3: '🦒', 4: '☀️', 5: '🐢', 6: '🐟', 7: '🌳', 8: '🦋', 9: '🚀', 10: '🌈', 11: '🎈', 12: '⭐', 13: '🕌', 14: '📖' };
 const UNIT_TOPIC = { 8: 'المَدّ', 9: 'السُّكُون', 10: 'الشَّدَّة' };
 function unitLabel(u) {
@@ -376,8 +379,17 @@ function screenTreasures() {
   const st = UNIT_IDS.map(u => `<div class="stk ${unitDone(u) ? 'on' : ''}" title="${unitLabel(u)}">${unitDone(u) ? UNIT_STICKER[u] : '?'}</div>`).join('');
   const gr = GEAR.map(g => `<div class="gift ${state.stars >= g.s ? 'on' : ''}"><svg viewBox="0 -30 200 240">${state.stars >= g.s ? GEAR_SVG[g.id] : ''}</svg><span>${state.stars >= g.s ? g.n : g.s + ' ⭐'}</span></div>`).join('');
   show(`${bar()}<div class="map treasures"><div class="pet-big">${CAT('happy', 'big')}</div>
+    <button class="big-btn sec" id="wds">🐟 &nbsp;كَلِمَاتِي</button>
     <h3>مُلْصَقَاتِي</h3><div class="stks">${st}</div><h3>هَدَايَا القِطَّة</h3><div class="gifts">${gr}</div></div>`); bindBar();
+  $('#wds').onclick = () => { sfx('tap'); screenWords(); };
   say(['p_treasures']);
+}
+function screenWords() {
+  const ls = learnedLetters().filter(l => PIC[l]);
+  show(`${bar()}<div class="map words"><button class="big-btn sec back" id="bk">↩</button><h3>كَلِمَاتِي</h3><div class="wgrid">${ls.map(l => `<div class="wcard"><span class="wl" style="color:${LET[l].c}">${LET[l].g}</span>${picHTML(l)}</div>`).join('')}</div></div>`);
+  bindBar(); $('#bk').onclick = () => { sfx('tap'); screenTreasures(); };
+  document.querySelectorAll('.picb').forEach(b => b.onclick = () => { sfx('tap'); say([b.dataset.k]); });
+  say(['p_words']);
 }
 
 /* --- المراجعة الذكية: تجمع العناصر الضعيفة أو المستحقّة من كل الدروس --- */
@@ -417,6 +429,7 @@ function makePlan(L) {
     q('touch', T);
     if (rv[0]) q('touch', rv[0]);
     if (prior.length) q('treasure', T);
+    if (prior.length) q('pic', T);
     q('write', T);
     q('clue', T);
     q('touch', T);
@@ -429,6 +442,7 @@ function makePlan(L) {
     shuffle(ls).slice(0, 3).forEach(id => q('clue', id));
     shuffle(ls).slice(0, 3).forEach(id => q('match', id));
     q('treasure', shuffle(ls)[0]);
+    q('pic', shuffle(ls)[0]);
     const weak = ls.slice().sort((a, b) => srsGet(b).wrong - srsGet(a).wrong)[0]; q('write', weak);
   } else if (L.type === 'haraka') {
     P.push({ k: 'intro', kind: 'haraka', hs: L.h, letters: L.letters });
@@ -500,8 +514,8 @@ function stepIntro(st) {
   if (st.kind === 'letter') {
     const it = ITEM(st.item), l = LET[it.letter];
     body = `<div class="intro-l" style="color:${l.c}" id="big">${l.g}</div>
-      <div class="forms">${l.forms.map((f, i) => `<button data-i="${i}" style="color:${l.c}">${f}</button>`).join('')}</div>`;
-    seq = [...(L.id && LESSONS.find(x => x.unit === L.unit).id === L.id ? ['u_u' + L.unit] : []), 'p_new', it.key, 'st_' + it.letter];
+      <div class="row il-row"><div class="forms">${l.forms.map((f, i) => `<button data-i="${i}" style="color:${l.c}">${f}</button>`).join('')}</div>${PIC[it.letter] ? picHTML(it.letter) : ''}</div>`;
+    seq = [...(L.id && LESSONS.find(x => x.unit === L.unit).id === L.id ? ['u_u' + L.unit] : []), 'p_new', it.key, ...(PIC[it.letter] ? ['tw_' + it.letter, 'aw_' + it.letter] : []), 'st_' + it.letter];
   } else if (st.kind === 'haraka') {
     const syl = st.hs.flatMap(h => st.letters.map(l => `S:${l}:${h}`)).slice(0, 4);
     body = `<div class="row">${syl.map(id => { const it = ITEM(id); return `<button class="card" data-k="${it.key}"><span class="g" style="color:${it.color}">${it.glyph}</span></button>`; }).join('')}</div>`;
@@ -543,12 +557,15 @@ function stepChoice(st) {
     const f = LET[it.letter].forms[1];
     top = `<div class="target"><span class="g" style="color:${it.color}" id="tg">${f}</span></div>`;
     say1 = first ? ['p_match'] : []; curStep.replay = ['p_match'];
+  } else if (st.game === 'pic') {
+    top = `<div class="target"><span class="g" style="color:${it.color}">${it.glyph}</span></div>`;
+    say1 = first ? ['p_pic', it.key] : [it.key]; curStep.replay = ['p_pic', it.key];
   } else if (st.game === 'wmatch') {
     top = `<div class="parts">${it.parts.map(p => `<span data-k="${p.key}">${p.glyph}</span>`).join('')}</div>`;
     say1 = ['p_wmatch', ...it.parts.map(p => p.key)]; curStep.replay = it.parts.map(p => p.key);
   }
   S.said[st.game] = 1;
-  const cards = opts.map((o, i) => `<button class="card ${wide ? 'w' : ''}" data-i="${i}" ${o.id === it.id ? 'data-correct="1"' : ''}><span class="g" style="color:${o.color}">${o.glyph}</span></button>`).join('');
+  const cards = opts.map((o, i) => `<button class="card ${wide ? 'w' : ''} ${st.game === 'pic' ? 'pc' : ''}" data-i="${i}" ${o.id === it.id ? 'data-correct="1"' : ''}>${st.game === 'pic' ? `<span class="pe">${PIC[o.letter][1]}</span><b class="pw" dir="ltr">${PIC[o.letter][0]}</b>` : `<span class="g" style="color:${o.color}">${o.glyph}</span>`}</button>`).join('');
   show(`${bar({ speaker: true })}${dotsHTML()}<div class="stage col" style="flex-direction:column">${CAT('idle')}${top}<div class="opts">${cards}</div></div>`);
   bindBar();
   const tg = $('#tg'); if (tg) tg.onclick = () => { sfx('tap'); say([it.key]); };
@@ -566,7 +583,7 @@ async function onPick(st, it, btn) {
     adapt(st.wrong === 0);
     S.stars++; state.stars++; save(); const sn = $('#starN'); if (sn) sn.textContent = state.stars;
     const praise = Math.random() < .75 ? ['pr_' + Math.floor(Math.random() * 11)] : [];
-    await say([it.key, ...praise]); await sleep(300); nextStep();
+    await say([...(st.game === 'pic' ? ['tw_' + it.letter, 'aw_' + it.letter] : [it.key]), ...praise]); await sleep(300); nextStep();
   } else {
     st.wrong++; btn.classList.add('no'); sfx('no'); setCat('think'); adapt(false);
     setTimeout(() => btn.classList.remove('no'), 450);

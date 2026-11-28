@@ -188,3 +188,16 @@ svg{display:block}
 @keyframes dance{0%,100%{transform:rotate(-8deg) translateY(0)}25%{transform:rotate(0) translateY(-4vmin)}50%{transform:rotate(8deg) translateY(0)}75%{transform:rotate(0) translateY(-4vmin)}}
 .mvem{font-size:22vmin;line-height:1}
 .mvem.bump{animation:pop .6s ease}
+
+.pics{display:flex;gap:2.5vmin;justify-content:center}
+.picb{display:flex;align-items:center;gap:1.5vmin;background:#fff;border:.6vmin solid #ffd166;border-radius:4vmin;padding:1vmin 3vmin;box-shadow:0 .8vmin 0 #f1e0a8}
+.picb span{font-size:8vmin;line-height:1}.picb b{font-size:5vmin;color:#33415c}
+.card.pc{flex-direction:column;gap:.5vmin}.card.pc .pe{font-size:13vmin;line-height:1.1}.card.pc .pw{font-size:3.6vmin;color:#33415c}
+.wgrid{display:flex;flex-wrap:wrap;gap:2.5vmin;justify-content:center}
+.wcard{background:#fff;border-radius:4vmin;border:.5vmin solid #e4f1ed;padding:1.5vmin 2vmin;display:flex;flex-direction:column;align-items:center;gap:1vmin}
+.wcard .wl{font-size:10vmin;font-weight:700;line-height:1.2}
+.wcard .picb{padding:.5vmin 2vmin}.wcard .picb span{font-size:6vmin}.wcard .picb b{font-size:4vmin}
+
+.il-row{gap:3vmin;flex-wrap:wrap;justify-content:center;align-items:center}
+.stage .intro-l{font-size:20vmin;padding-top:0}
+.il-row .forms button{font-size:8vmin;min-width:13vmin}
