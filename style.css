@@ -154,3 +154,5 @@ svg{display:block}
 #dlbar{height:100%;width:0;background:linear-gradient(90deg,#2a9d8f,#7cb518);transition:width .3s}
 #dlpct{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:4.4vmin}
 #offl{cursor:pointer}
+
+.parent details{margin:1.5vmin 0;background:#fff;border-radius:2vmin;padding:1vmin 2vmin}.parent summary{font-size:4.6vmin;font-weight:700;cursor:pointer;padding:1vmin 0}

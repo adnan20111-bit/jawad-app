@@ -751,10 +751,11 @@ async function screenParent() {
     <button class="btn" id="dlgo">تنزيل الكتاب كاملًا / حالة التنزيل</button> <button class="btn red" id="reset">مسح التقدّم</button>
     <h3>الدروس وصفحات الكتاب</h3><p class="note">${LESSONS.map(L => `${L.id}. ${L.title} — ص ${L.pages}`).join('<br>')}</p>
     <h3>تسجيل صوتكم بدل الصوت الآلي (اختياري)</h3><p class="note">اضغطوا «سجّل» ثم «إيقاف». التسجيل يُحفظ على الجهاز فقط ويُستعمل بدل الصوت الآلي.</p><div id="recs">`;
-  const groups = { 'حروف': k => k.startsWith('l_'), 'مقاطع': k => k.startsWith('s_'), 'كلمات': k => k.startsWith('w_'), 'تعليمات وتشجيع': k => /^(p_|pr_|h_|c_|st_|u_)/.test(k) };
+  const groups = { 'حروف': k => k.startsWith('l_'), 'مقاطع': k => k.startsWith('s_'), 'مقاطع السكون والشدّة والتنوين': k => /^(z_|d_|t_|dt_)/.test(k), 'كلمات وآيات': k => k.startsWith('w_'), 'تعليمات وتشجيع': k => /^(p_|pr_|h_|c_|st_|u_)/.test(k) };
   for (const [gn, f] of Object.entries(groups)) {
-    h += `<h3>${gn}</h3>`;
-    for (const k of keys.filter(f)) h += `<div class="rec ${custom.has(k) ? 'has' : ''}" data-k="${k}"><b>${AUD[k].label} — ${AUD[k].text}</b><button class="btn" data-a="play">استمع</button><button class="btn" data-a="rec">سجّل</button><button class="btn" data-a="del">حذف</button></div>`;
+    const ks = keys.filter(f); h += `<details><summary>${gn} (${ks.length}) — المسجَّل: ${ks.filter(k => custom.has(k)).length}</summary>`;
+    for (const k of ks) h += `<div class="rec ${custom.has(k) ? 'has' : ''}" data-k="${k}"><b>${AUD[k].label} — ${AUD[k].text}</b><button class="btn" data-a="play">استمع</button><button class="btn" data-a="rec">سجّل</button><button class="btn" data-a="del">حذف</button></div>`;
+    h += '</details>';
   }
   h += '</div>';
   show(`<div class="bar"><button class="ibtn" id="b-home">${IC.home}</button><h2 class="title" style="font-size:6vmin">إعدادات الأهل</h2><span style="width:10vmin"></span></div><div class="parent">${h}</div>`);
@@ -853,6 +854,6 @@ document.addEventListener('contextmenu', e => e.preventDefault());
   await loadCustom();
   screenHome();
   offlineSetup();
-  window.__jawad = { DL, state: () => state, LESSONS, ITEM, music: () => musicEl, custom: () => [...custom.keys()] };
+  window.__jawad = { DL, state: () => state, LESSONS, ITEM, say, music: () => musicEl, custom: () => [...custom.keys()] };
 })();
 })();
