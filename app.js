@@ -113,15 +113,25 @@ let TRA = {};
 const isTR = () => state.prefs.lang === 'tr';
 const urlOf = k => custom.get(k) || (isTR() && TRA[k] ? `audio/tr/${k}.mp3` : `audio/${k}.mp3`);
 function vVol() { return state.prefs.mute ? 0 : state.prefs.voice; }
+// الموسيقى عبر Web Audio: مستوى الصوت يعمل على آيفون أيضًا (iOS يتجاهل خاصية volume لعناصر الصوت)
+let actx = null, mGain = null, mSrc = null, mLoading = null, danceBoost = false;
+function musicTarget() { if (state.prefs.mute || state.prefs.music <= 0) return 0; return Math.min(1, state.prefs.music * 0.6 * (curStep ? 0.5 : 1) * (ducked ? 0.2 : 1) * (danceBoost ? 3 : 1)); }
 function applyMusic() {
-  if (!musicEl) return;
-  const target = state.prefs.mute ? 0 : state.prefs.music * 0.6 * (curStep ? 0.5 : 1) * (ducked ? 0.2 : 1);
-  musicEl.volume = Math.max(0, Math.min(1, target));
+  const t = musicTarget();
+  if (mGain) mGain.gain.setTargetAtTime(t, actx.currentTime, 0.08);
+  else if (musicEl && musicEl.tagName) musicEl.volume = t;
 }
 function startMusic() {
-  if (!musicEl) { musicEl = new Audio('audio/music.mp3'); musicEl.loop = true; }
+  musicStarted = true;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) { if (!musicEl) { musicEl = new Audio('audio/music.mp3'); musicEl.loop = true; } applyMusic(); musicEl.play().catch(() => {}); return; }
+  if (!actx) { actx = new AC(); mGain = actx.createGain(); mGain.gain.value = 0; mGain.connect(actx.destination);
+    musicEl = { get volume() { return Math.round(mGain.gain.value * 1000) / 1000; }, pause() { actx.suspend(); } }; }
+  if (actx.state === 'suspended') actx.resume().catch(() => {});
+  if (!mSrc && !mLoading) mLoading = fetch('audio/music.mp3').then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => actx.decodeAudioData(b, ok, no)))
+    .then(buf => { mSrc = actx.createBufferSource(); mSrc.buffer = buf; mSrc.loop = true; mSrc.connect(mGain); mSrc.start(); mGain.gain.value = musicTarget(); })
+    .catch(() => { mLoading = null; });
   applyMusic();
-  musicEl.play().then(() => { musicStarted = true; }).catch(() => {});
 }
 function playOne(k) {
   return new Promise(res => {
@@ -235,7 +245,7 @@ function trDom(root) {
     n.nodeValue = t;
   }
 }
-function show(html) { screenTok++; stopVoice(); app.innerHTML = html; fitLong(); trDom(app); applyMusic(); }
+function show(html) { screenTok++; stopVoice(); app.innerHTML = html; fitLong(); trDom(app); danceBoost = false; applyMusic(); }
 
 /* ====================== الشاشة الرئيسية ====================== */
 function isUnlocked(id) { return id === 1 || !!state.done[id - 1]; }
@@ -836,17 +846,17 @@ function breakDance() {
   show(`${bar()}<div class="stage col dance" style="flex-direction:column;gap:2vmin">${breakBack()}<div class="dcat">${CAT('happy', 'big')}</div>
     <div class="mvem" id="mvem">🎵</div><div class="dots" id="dprog">${MV.map(() => '<i></i>').join('')}</div></div>`); bindBar();
   const tok = screenTok, oldLv = state.prefs.music;
-  if (!musicStarted) startMusic(); if (musicEl) musicEl.volume = Math.max(musicEl.volume, 0.35);   // الموسيقى أعلى قليلًا أثناء الرقص فقط
+  danceBoost = true; startMusic(); applyMusic();   // الموسيقى أعلى قليلًا أثناء الرقص فقط
   let i = 0; const order = shuffle(MV.map((_, k) => k));
   const next = async () => {
     if (tok !== screenTok) return;
-    if (i >= order.length) { confetti(); sfx('star'); await say(['p_done']); if (tok === screenTok) screenBreak(); return; }
+    if (i >= order.length) { confetti(); sfx('star'); await say(['p_done']); danceBoost = false; if (tok === screenTok) screenBreak(); return; }
     const k = order[i]; $('#mvem').textContent = MV[k]; $('#mvem').classList.remove('bump'); void $('#mvem').offsetWidth; $('#mvem').classList.add('bump');
     document.querySelectorAll('#dprog i')[i].classList.add('on'); i++;
-    await say(['mv_' + k]); if (musicEl) musicEl.volume = Math.max(musicEl.volume, 0.35);
+    await say(['mv_' + k]);
     setTimeout(next, 4500);
   };
-  bindBack(() => { applyMusic(); });
+  bindBack(() => { danceBoost = false; applyMusic(); });
   say(['p_dance']).then(() => setTimeout(next, 600));
 }
 
