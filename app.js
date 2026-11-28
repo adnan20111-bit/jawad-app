@@ -99,8 +99,9 @@ function ITEM(id) {
 const KEY = 'jawad.v1';
 let state = (() => {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return s; } catch (e) {}
-  return { v: 1, stars: 0, done: {}, srs: {}, level: 2, streak: 0, session: null, prefs: { music: 0.3, voice: 1, mute: false } };
+  return { v: 1, stars: 0, done: {}, srs: {}, level: 2, streak: 0, session: null, prefs: { music: 0.25, voice: 1, mute: false, mv: 2 } };
 })();
+if (!state.prefs.mv || state.prefs.mv < 2) { state.prefs.music = Math.min(state.prefs.music, 0.25); state.prefs.mv = 2; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
 /* ====================== الصوت ====================== */
@@ -111,7 +112,7 @@ const urlOf = k => custom.get(k) || `audio/${k}.mp3`;
 function vVol() { return state.prefs.mute ? 0 : state.prefs.voice; }
 function applyMusic() {
   if (!musicEl) return;
-  const target = state.prefs.mute ? 0 : state.prefs.music * (ducked ? 0.25 : 1);
+  const target = state.prefs.mute ? 0 : state.prefs.music * 0.6 * (curStep ? 0.5 : 1) * (ducked ? 0.2 : 1);
   musicEl.volume = Math.max(0, Math.min(1, target));
 }
 function startMusic() {
@@ -132,7 +133,7 @@ async function say(keys) {
   for (const k of keys) { if (tok !== voiceTok) return; await playOne(k); if (tok === voiceTok) await sleep(60); }
   if (tok === voiceTok) { ducked = false; applyMusic(); }
 }
-function sfx(n) { const a = new Audio(`audio/sfx_${n}.mp3`); a.volume = state.prefs.mute ? 0 : Math.min(1, state.prefs.voice * 0.6); a.play().catch(() => {}); }
+function sfx(n) { const a = new Audio(`audio/sfx_${n}.mp3`); a.volume = state.prefs.mute ? 0 : Math.min(1, state.prefs.voice * (n === 'tap' ? 0.22 : 0.38)); a.play().catch(() => {}); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { musicEl && musicEl.pause(); stopVoice(); } else if (musicStarted) startMusic(); });
 
 /* تسجيلات الأهل — IndexedDB محلي */
@@ -209,7 +210,7 @@ function bindBar() {
   const s = $('#b-spk'); if (s) s.onclick = () => { if (curStep && curStep.replay) say(curStep.replay); };
 }
 function fitLong() { app.querySelectorAll('.card.w .g').forEach(g => { const n = g.textContent.replace(/[\u064B-\u065F\u0670\s]/g, '').length; if (n > 12 || /\s/.test(g.textContent.trim())) g.parentElement.classList.add(n > 22 ? 'xl' : 'long'); }); }
-function show(html) { screenTok++; stopVoice(); app.innerHTML = html; fitLong(); }
+function show(html) { screenTok++; stopVoice(); app.innerHTML = html; fitLong(); applyMusic(); }
 
 /* ====================== الشاشة الرئيسية ====================== */
 function isUnlocked(id) { return id === 1 || !!state.done[id - 1]; }
@@ -718,6 +719,7 @@ function stepWrite(st) {
 
 /* --- نهاية الدرس --- */
 async function finishLesson() {
+  curStep = null;
   const S = state.session, L = curLesson();
   const qn = S.plan.filter(s => s.k === 'q' && !s.again).length; const ratio = qn ? Math.min(1, S.stars / qn) : 1;
   const n = ratio >= .85 ? 3 : ratio >= .55 ? 2 : 1;
