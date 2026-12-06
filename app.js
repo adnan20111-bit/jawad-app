@@ -234,7 +234,7 @@ function bindBar() {
   const s = $('#b-spk'); if (s) s.onclick = () => { if (curStep && curStep.replay) say(curStep.replay); };
 }
 function fitLong() { app.querySelectorAll('.card.w .g').forEach(g => { const n = g.textContent.replace(/[\u064B-\u065F\u0670\s]/g, '').length; if (n > 12 || /\s/.test(g.textContent.trim())) g.parentElement.classList.add(n > 22 ? 'xl' : 'long'); }); }
-const UI_TR = [["كَلِمَاتِي", "Kelimelerim"], ["وَقْتُ الاسْتِرَاحَة", "Mola zamanı"], ["البَالُونَات", "Balonlar"], ["الرَّسْم", "Resim"], ["الرَّقْص", "Dans"], ["جاهز للتعلّم بدون إنترنت ✓", "İnternetsiz öğrenmeye hazır ✓"], ["أَحْسَنْتَ يَا جَوَاد!", "Aferin Cevad!"], ["أَسْمَاءُ الأَنْبِيَاء", "Peygamber isimleri"], ["هَدِيَّةٌ لِلْقِطَّة!", "Kediye hediye!"], ["مُرَاجَعَة ذَكِيَّة", "Akıllı tekrar"], ["تَنْزِيلُ الكِتَاب", "Kitabı indir"], ["هَدَايَا القِطَّة", "Kedinin hediyeleri"], ["جَوَاد يَتَعَلَّم", "Cevad öğreniyor"], ["لَفْظُ الجَلَالَة", "Lafzatullah"], ["مُلْصَقٌ جَدِيد!", "Yeni çıkartma!"], ["سُوَرٌ قَصِيرَة", "Kısa sureler"], ["هَيَّا نَلْعَب", "Hadi oynayalım"], ["مَدُّ الأَلِف", "Elif ile med"], ["اِسْتِرَاحَة", "Mola"], ["مُلْصَقَاتِي", "Çıkartmalarım"], ["مَدُّ الوَاو", "Vav ile med"], ["مَدُّ اليَاء", "Ye ile med"], ["جارٍ التحقق…", "Kontrol ediliyor…"], ["⏸ إيقاف مؤقت", "⏸ Duraklat"], ["التَّنْوِين", "Tenvin"], ["الرِّحْلَة", "Yolculuk"], ["مُرَاجَعَة", "Tekrar"], ["الحَرَكَات", "Harekeler"], ["التَّالِي", "Sonraki"], ["الفَتْحَة", "Üstün"], ["الكَسْرَة", "Esre"], ["الضَّمَّة", "Ötre"], ["السُّكُون", "Cezm"], ["الشَّدَّة", "Şedde"], ["كُنُوزِي", "Hazinelerim"], ["▶ متابعة", "▶ Devam"], ["اِلْعَب", "Oyna"], ["نَقْرَأ", "Okuyalım"], ["ميدالية", "Madalya"], ["الأَلِف", "Elif"], ["التَّاء", "Te"], ["الثَّاء", "Se"], ["الدَّال", "Dal"], ["الذَّال", "Zel"], ["الرَّاء", "Ra"], ["الزَّاي", "Ze"], ["السِّين", "Sin"], ["الشِّين", "Şın"], ["الصَّاد", "Sad"], ["الضَّاد", "Dad"], ["الطَّاء", "Tı"], ["الظَّاء", "Zı"], ["العَيْن", "Ayın"], ["الغَيْن", "Gayın"], ["اللَّام", "Lam"], ["النُّون", "Nun"], ["المَدّ", "Med"], ["فيونكة", "Fiyonk"], ["نظّارة", "Gözlük"], ["البَاء", "Be"], ["الجِيم", "Cim"], ["الحَاء", "Ha"], ["الخَاء", "Hı"], ["الفَاء", "Fe"], ["القَاف", "Kaf"], ["الكَاف", "Kef"], ["المِيم", "Mim"], ["الهَاء", "He"], ["الوَاو", "Vav"], ["اليَاء", "Ye"], ["قبّعة", "Şapka"], ["بالون", "Balon"], ["وشاح", "Atkı"], ["تاج", "Taç"]];
+const UI_TR = [["المَرْحَلَة", "Seviye"], ["هَدَفُ اليَوْم", "Bugünkü hedef"], ["تَمَّت!", "tamam!"], ["كَلِمَاتِي", "Kelimelerim"], ["وَقْتُ الاسْتِرَاحَة", "Mola zamanı"], ["البَالُونَات", "Balonlar"], ["الرَّسْم", "Resim"], ["الرَّقْص", "Dans"], ["جاهز للتعلّم بدون إنترنت ✓", "İnternetsiz öğrenmeye hazır ✓"], ["أَحْسَنْتَ يَا جَوَاد!", "Aferin Cevad!"], ["أَسْمَاءُ الأَنْبِيَاء", "Peygamber isimleri"], ["هَدِيَّةٌ لِلْقِطَّة!", "Kediye hediye!"], ["مُرَاجَعَة ذَكِيَّة", "Akıllı tekrar"], ["تَنْزِيلُ الكِتَاب", "Kitabı indir"], ["هَدَايَا القِطَّة", "Kedinin hediyeleri"], ["جَوَاد يَتَعَلَّم", "Cevad öğreniyor"], ["لَفْظُ الجَلَالَة", "Lafzatullah"], ["مُلْصَقٌ جَدِيد!", "Yeni çıkartma!"], ["سُوَرٌ قَصِيرَة", "Kısa sureler"], ["هَيَّا نَلْعَب", "Hadi oynayalım"], ["مَدُّ الأَلِف", "Elif ile med"], ["اِسْتِرَاحَة", "Mola"], ["مُلْصَقَاتِي", "Çıkartmalarım"], ["مَدُّ الوَاو", "Vav ile med"], ["مَدُّ اليَاء", "Ye ile med"], ["جارٍ التحقق…", "Kontrol ediliyor…"], ["⏸ إيقاف مؤقت", "⏸ Duraklat"], ["التَّنْوِين", "Tenvin"], ["الرِّحْلَة", "Yolculuk"], ["مُرَاجَعَة", "Tekrar"], ["الحَرَكَات", "Harekeler"], ["التَّالِي", "Sonraki"], ["الفَتْحَة", "Üstün"], ["الكَسْرَة", "Esre"], ["الضَّمَّة", "Ötre"], ["السُّكُون", "Cezm"], ["الشَّدَّة", "Şedde"], ["كُنُوزِي", "Hazinelerim"], ["▶ متابعة", "▶ Devam"], ["اِلْعَب", "Oyna"], ["نَقْرَأ", "Okuyalım"], ["ميدالية", "Madalya"], ["الأَلِف", "Elif"], ["التَّاء", "Te"], ["الثَّاء", "Se"], ["الدَّال", "Dal"], ["الذَّال", "Zel"], ["الرَّاء", "Ra"], ["الزَّاي", "Ze"], ["السِّين", "Sin"], ["الشِّين", "Şın"], ["الصَّاد", "Sad"], ["الضَّاد", "Dad"], ["الطَّاء", "Tı"], ["الظَّاء", "Zı"], ["العَيْن", "Ayın"], ["الغَيْن", "Gayın"], ["اللَّام", "Lam"], ["النُّون", "Nun"], ["المَدّ", "Med"], ["فيونكة", "Fiyonk"], ["نظّارة", "Gözlük"], ["البَاء", "Be"], ["الجِيم", "Cim"], ["الحَاء", "Ha"], ["الخَاء", "Hı"], ["الفَاء", "Fe"], ["القَاف", "Kaf"], ["الكَاف", "Kef"], ["المِيم", "Mim"], ["الهَاء", "He"], ["الوَاو", "Vav"], ["اليَاء", "Ye"], ["قبّعة", "Şapka"], ["بالون", "Balon"], ["وشاح", "Atkı"], ["تاج", "Taç"]];
 function trDom(root) {
   if (!isTR() || root.querySelector('.parent')) return;
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
@@ -257,10 +257,10 @@ function screenHome() {
   show(`<div class="bar"><button class="ibtn" id="gear" aria-label="للأهل">${IC.gear}</button>
       <div class="stars">${IC.star('#f4b400')}<span>${state.stars}</span></div>
       <button class="ibtn" id="b-mute" aria-label="الموسيقى">${(state.prefs.music > 0 ? IC.note : IC.mute)}</button></div>
-    <div class="stage col" style="flex-direction:column">
-      ${CAT('idle', 'big')}
-      <h1 class="title">جَوَاد يَتَعَلَّم</h1>
+    <div class="stage col home" style="flex-direction:column">
+      <div class="home-top">${CAT('idle', 'big')}<div class="lvlchip">المَرْحَلَة <b>${Math.min(nid, LESSONS.length)}</b><small dir="ltr">/ ${LESSONS.length}</small></div>${levelBar(curUnit())}</div>
       <button class="big-btn" id="go">▶ &nbsp;اِلْعَب</button>
+      ${dailyHTML()}
       <div class="row"><button class="big-btn sec" id="lessons">🗺️ &nbsp;الرِّحْلَة</button><button class="big-btn sec" id="trs">🎁 &nbsp;كُنُوزِي</button><button class="big-btn sec" id="brk">🎈 &nbsp;اِسْتِرَاحَة</button></div>
       <div class="chip ${offlineMsg.ok ? 'good' : ''}" id="offl">${offlineMsg.txt}</div>
     </div>`);
@@ -338,46 +338,59 @@ function bookView(p) {
 function bookBtn(p) { return `<button class="bookbtn" data-pages="${p}"><img src="pages/p${pagesOf(p)[0]}.jpg" alt=""><span>${isTR() ? `<span dir="ltr">S. ${p}</span>` : `ص <bdi dir="ltr">${p}</bdi>`}</span></button>`; }
 function bindBook() { document.querySelectorAll('.bookbtn').forEach(b => b.onclick = e => { e.stopPropagation(); sfx('tap'); bookView(b.dataset.pages); }); }
 
+/* ====================== شكل اللعبة: المراحل والهدف اليومي ====================== */
+const DAILY_GOAL = 3;
+function today() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function daily() { if (!state.daily || state.daily.d !== today()) state.daily = { d: today(), n: 0, got: false }; return state.daily; }
+function curUnit() { const L = LESSONS.find(x => x.id === nextLessonId()); return L ? L.unit : UNIT_IDS[UNIT_IDS.length - 1]; }
+function levelBar(u) {
+  const ls = unitLessons(u), n = ls.filter(L => state.done[L.id]).length;
+  return `<div class="isl-card" style="--c:${UNIT_COLOR[u]}"><span class="stk-mini ${unitDone(u) ? '' : 'ghost'}">${UNIT_STICKER[u]}</span>
+    <div class="isl-mid"><b>${unitLabel(u)}</b><div class="pbar"><i style="width:${Math.round(n / ls.length * 100)}%"></i></div></div><span class="isl-n" dir="ltr">${n}/${ls.length}</span></div>`;
+}
+function dailyHTML() {
+  const d = daily();
+  return `<div class="daily"><b>هَدَفُ اليَوْم</b>${Array.from({ length: DAILY_GOAL }, (_, i) => `<span class="dg ${i < d.n ? 'on' : ''}">${i < d.n ? '⭐' : ''}</span>`).join('')}<span class="dg-prize ${d.n >= DAILY_GOAL ? 'on' : ''}">🏆</span></div>`;
+}
 function screenMap() {
   curStep = null;
-  const cur = (LESSONS.find(L => L.id === nextLessonId()) || {}).unit;
-  const due = smartItems().length;
+  const cur = nextLessonId(), due = smartItems().length;
   let h = due >= 3 ? `<button class="big-btn smart" id="smart">🔁 &nbsp;مُرَاجَعَة ذَكِيَّة</button>` : '';
-  h += '<div class="trail">';
-  UNIT_IDS.forEach((u, i) => {
-    const ls = unitLessons(u), n = ls.filter(L => state.done[L.id]).length, open = unitOpen(u), done = n === ls.length;
-    h += `<div class="stn ${i % 2 ? 'r' : 'l'}">
-      <button class="station ${open ? '' : 'lock'} ${done ? 'done' : ''} ${u == cur ? 'cur' : ''}" data-u="${u}" ${open ? '' : 'disabled'} style="--c:${UNIT_COLOR[u]}">
-        <span class="em">${open ? UNIT_STICKER[u] : '🔒'}</span>
-        <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="#e4f1ed" stroke-width="3"/><circle cx="18" cy="18" r="16" fill="none" stroke="${UNIT_COLOR[u]}" stroke-width="3" stroke-dasharray="${(n / ls.length * 100).toFixed(1)} 100" pathLength="100" transform="rotate(-90 18 18)" stroke-linecap="round"/></svg>
-      </button>
-      <div class="lbl" style="color:${UNIT_COLOR[u]}">${unitLabel(u)}<small>${n} / ${ls.length}</small></div>
-      ${u == cur ? `<div class="pet-here">${CAT('idle')}</div>` : ''}</div>`;
-  });
-  h += '</div>';
-  show(`${bar()}<div class="map journey">${h}</div>`); bindBar();
-  document.querySelectorAll('.station').forEach(b => b.onclick = () => { sfx('tap'); screenUnit(+b.dataset.u); });
-  const sm = $('#smart'); if (sm) sm.onclick = () => { sfx('tap'); startSmart(); };
-  const c = $('.station.cur'); if (c) setTimeout(() => c.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
-}
-function screenUnit(u) {
-  let h = `<h3 style="color:${UNIT_COLOR[u]}">${UNIT_STICKER[u]} ${unitLabel(u)}</h3><div class="lgrid">`;
-  for (const L of unitLessons(u)) {
-    const un = isUnlocked(L.id), d = state.done[L.id];
-    const st = d ? [1, 2, 3].map(i => IC.star(i <= d.stars ? '#f4b400' : '#d7e3df')).join('') : '';
-    h += `<button class="lc ${un ? '' : 'lock'} ${L.id === nextLessonId() ? 'next' : ''}" data-id="${L.id}" ${un ? '' : 'disabled'}>
-      <img class="pg" src="pages/p${pagesOf(L.pages)[0]}.jpg" alt="" loading="lazy">
-      <span class="n">${isTR() ? `<span dir="ltr">${L.id} · S. ${L.pages}</span>` : `${L.id} · ص <bdi dir="ltr">${L.pages}</bdi>`}</span><span class="t">${L.title}</span>
-      <span class="s">${un ? st : IC.lock}</span></button>`;
+  let gi = 0;
+  for (const u of UNIT_IDS) {
+    const ls = unitLessons(u), n = ls.filter(L => state.done[L.id]).length, ud = n === ls.length, open = unitOpen(u);
+    const ROW = 21, H = (ls.length + 1) * ROW + 6;
+    const pts = []; let nodes = '';
+    ls.forEach((L, k) => {
+      const x = 50 + 30 * Math.sin((gi + k) * 0.8), y = k * ROW + 12; pts.push([x, y]);
+      const d = state.done[L.id], un = isUnlocked(L.id), isCur = L.id === cur;
+      const st = d ? `<span class="lst">${[1, 2, 3].map(i => i <= d.stars ? '★' : '☆').join('')}</span>` : '';
+      nodes += `<button class="lvl ${d ? 'done' : un ? 'open' : 'lock'} ${isCur ? 'cur' : ''}" data-id="${L.id}" style="left:${x}%;top:${y}vmin">
+        ${un ? `<span class="ln">${L.id}</span>` : '🔒'}${st}${isCur ? `<span class="pet-on">${CAT('happy')}</span>` : ''}</button>`;
+    });
+    const cx = 50 + 30 * Math.sin((gi + ls.length) * 0.8), cy = ls.length * ROW + 12; pts.push([cx, cy]);
+    nodes += `<div class="chest-n ${ud ? 'open' : ''}" style="left:${cx}%;top:${cy}vmin">${ud ? UNIT_STICKER[u] : '🎁'}</div>`;
+    gi += ls.length + 1;
+    const path = pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
+    h += `<section class="island ${open ? '' : 'locked'}" style="--c:${UNIT_COLOR[u]}">
+      <div class="isl-head"><span class="stk-mini ${ud ? '' : 'ghost'}">${UNIT_STICKER[u]}</span><b>${unitLabel(u)}</b><span dir="ltr">${n}/${ls.length}</span></div>
+      <div class="isl-body" style="height:${H}vmin"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="var(--c)" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".45"/></svg>${nodes}</div></section>`;
   }
-  show(`${bar()}<div class="map"><button class="big-btn sec back" id="bk">↩ الرِّحْلَة</button>${h}</div></div>`); bindBar();
-  $('#bk').onclick = () => { sfx('tap'); screenMap(); };
-  document.querySelectorAll('.lc').forEach(b => b.onclick = () => { sfx('tap'); startLesson(+b.dataset.id, false); });
-  const nx = $('.lc.next'); if (nx) setTimeout(() => nx.scrollIntoView({ block: 'center' }), 60);
+  show(`${bar()}<div class="map lvlmap">${h}</div>`); bindBar();
+  document.querySelectorAll('.lvl').forEach(b => b.onclick = () => {
+    const id = +b.dataset.id;
+    if (!isUnlocked(id)) { sfx('no'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return; }
+    sfx('tap'); startLesson(id, false);
+  });
+  const sm = $('#smart'); if (sm) sm.onclick = () => { sfx('tap'); startSmart(); };
+  const c = $('.lvl.cur'); if (c) setTimeout(() => c.scrollIntoView({ block: 'center' }), 60);
+  say(['p_map']);
 }
+function screenUnit(u) { screenMap(); }
+
 function screenTreasures() {
-  const st = UNIT_IDS.map(u => `<div class="stk ${unitDone(u) ? 'on' : ''}" title="${unitLabel(u)}">${unitDone(u) ? UNIT_STICKER[u] : '?'}</div>`).join('');
-  const gr = GEAR.map(g => `<div class="gift ${state.stars >= g.s ? 'on' : ''}"><svg viewBox="0 -30 200 240">${state.stars >= g.s ? GEAR_SVG[g.id] : ''}</svg><span>${state.stars >= g.s ? g.n : g.s + ' ⭐'}</span></div>`).join('');
+  const st = UNIT_IDS.map(u => { const ls = unitLessons(u), n = ls.filter(L => state.done[L.id]).length; return `<div class="stk ${unitDone(u) ? 'on' : ''}"><span class="${unitDone(u) ? '' : 'ghost'}">${UNIT_STICKER[u]}</span><small dir="ltr">${n}/${ls.length}</small></div>`; }).join('');
+  const gr = GEAR.map(g => { const on = state.stars >= g.s; return `<div class="gift ${on ? 'on' : ''}"><svg viewBox="0 -30 200 240" class="${on ? '' : 'ghost'}">${GEAR_SVG[g.id]}</svg><span>${on ? g.n : `<span dir="ltr">⭐ ${state.stars}/${g.s}</span>`}</span>${on ? '' : `<div class="pbar"><i style="width:${Math.round(state.stars / g.s * 100)}%"></i></div>`}</div>`; }).join('');
   show(`${bar()}<div class="map treasures"><div class="pet-big">${CAT('happy', 'big')}</div>
     <button class="big-btn sec" id="wds">🐟 &nbsp;كَلِمَاتِي</button>
     <h3>مُلْصَقَاتِي</h3><div class="stks">${st}</div><h3>هَدَايَا القِطَّة</h3><div class="gifts">${gr}</div></div>`); bindBar();
@@ -493,7 +506,7 @@ function startLesson(id, resume) {
 function curLesson() { return state.session.lessonId === 0 ? SMART_L : LESSONS.find(x => x.id === state.session.lessonId); }
 function dotsHTML() {
   const S = state.session; const n = S.plan.length;
-  return `<div class="dots">${S.plan.map((_, i) => `<i class="${i < S.idx ? 'on' : i === S.idx ? 'cur' : ''}"></i>`).join('')}</div>`;
+  return `${S.lessonId ? `<div class="lvlmini">المَرْحَلَة ${S.lessonId}</div>` : ''}<div class="dots">${S.plan.map((_, i) => `<i class="${i < S.idx ? 'on' : i === S.idx ? 'cur' : ''}"></i>`).join('')}</div>`;
 }
 async function nextStep() { const S = state.session; S.idx++; save(); await sleep(350); runStep(); }
 function runStep() {
@@ -782,17 +795,19 @@ async function finishLesson() {
   const newSticker = L.id && !unitBefore && unitDone(L.unit) ? UNIT_STICKER[L.unit] : '';
   const newGear = gearOn().length > gearBefore ? GEAR.filter(g => state.stars >= g.s).pop() : null;
   const nid = L.id ? LESSONS.find(x => x.id === L.id + 1) : null;
+  const dd = daily(); let dailyNow = false;
+  if (L.id) { dd.n++; if (dd.n >= DAILY_GOAL && !dd.got) { dd.got = true; dailyNow = true; state.stars += 5; } save(); }
   const extra = (newSticker ? `<div class="reward"><span class="big-stk">${newSticker}</span><b>مُلْصَقٌ جَدِيد!</b></div>` : '')
     + (newGear ? `<div class="reward"><svg viewBox="0 -30 200 240" class="gift-svg">${GEAR_SVG[newGear.id]}</svg><b>هَدِيَّةٌ لِلْقِطَّة!</b></div>` : '');
   show(`${bar()}<div class="stage col celebrate" style="flex-direction:column">${CAT('happy', 'big')}
     <div class="stars-row">${[1, 2, 3].map(i => IC.star(i <= n ? '#f4b400' : '#d7e3df').replace('<svg', `<svg class="${i <= n ? 'pop' : ''}" style="animation-delay:${i * .25}s"`)).join('')}</div>
-    <h2 class="title">أَحْسَنْتَ يَا جَوَاد!</h2>${extra ? `<div class="row">${extra}</div>` : ''}
-    <div class="row">${nid ? '<button class="big-btn" id="nxt">▶ &nbsp;التَّالِي</button>' : ''}<button class="big-btn sec" id="mp">🗺️</button><button class="big-btn sec" id="hm">اِسْتِرَاحَة</button></div></div>`);
+    <h2 class="title">${L.id ? (isTR() ? `<span dir="ltr">Seviye ${L.id} tamam!</span>` : `المَرْحَلَة ${L.id} تَمَّت!`) : 'أَحْسَنْتَ يَا جَوَاد!'}</h2>${dailyHTML()}${dailyNow ? `<div class="reward"><span class="big-stk">🏆</span><b>هَدَفُ اليَوْم! +5 ⭐</b></div>` : ''}${extra ? `<div class="row">${extra}</div>` : ''}
+    <div class="row">${nid ? `<button class="big-btn" id="nxt">${isTR() ? `<span dir="ltr">Seviye ${nid.id} ▶</span>` : `▶ &nbsp;المَرْحَلَة ${nid.id}`}</button>` : ''}<button class="big-btn sec" id="mp">🗺️</button><button class="big-btn sec" id="hm">اِسْتِرَاحَة</button></div></div>`);
   bindBar(); sfx('star'); confetti();
   $('#hm').onclick = () => { sfx('tap'); screenBreak(); };
   $('#mp').onclick = () => { sfx('tap'); screenMap(); };
   const nx = $('#nxt'); if (nx) nx.onclick = () => { sfx('tap'); startLesson(nid.id, false); };
-  say(['p_done', ...(newSticker ? ['p_sticker'] : []), ...(newGear ? ['p_gift'] : [])]);
+  say(['p_done', ...(dailyNow ? ['p_daily'] : []), ...(newSticker ? ['p_sticker'] : []), ...(newGear ? ['p_gift'] : [])]);
 }
 
 /* ====================== الاستراحة ====================== */
